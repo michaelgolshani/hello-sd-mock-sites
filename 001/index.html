@@ -1,4 +1,4 @@
-<html lang="en" class="scroll-smooth"><head><meta charset="UTF-8">
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hello San Diego — Your Guide to Life in San Diego</title>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -7,7 +7,20 @@
 <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 <style>
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
 body { font-family: 'Inter', sans-serif; }
 .font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }
 </style><!-- aura-ga4-start -->
@@ -25,6 +38,9 @@ gtag('config', 'G-2M6V79H761');
     <!-- Header / Navbar -->
     <header class="relative z-10 flex items-center justify-between px-6 py-5 border-b border-[#cdc9c1] lg:px-12">
         <nav class="flex items-center gap-8">
+            <a href="#" class="flex-shrink-0 mr-2">
+                <img src="../hello-sd-logo.png" alt="Hello San Diego" class="h-20 w-auto -my-6">
+            </a>
             <a href="#explore" class="text-sm font-medium hover:text-[#8c7b66] transition-colors font-sans">Explore SD</a>
             <a href="#search" class="text-sm font-medium hover:text-[#8c7b66] transition-colors font-sans">Search Homes</a>
             <a href="#things" class="text-sm font-medium hover:text-[#8c7b66] transition-colors font-sans">Things To Do</a>
@@ -45,7 +61,7 @@ gtag('config', 'G-2M6V79H761');
 
         <!-- Hero Image (Column Animated & Blurred) -->
         <div class="image-anim-container relative z-10 mx-auto w-11/12 max-w-7xl mt-24 lg:mt-32 shadow-2xl bg-[#dfdcd5] h-[60vh] overflow-hidden">
-            <img src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e4514c63-6bbd-4f90-a84b-21d5681df87d_1600w.jpg" alt="Modern Architecture" class="w-full h-full object-cover">
+            <img src="../san-diego-hero.png" alt="San Diego Coastal Home" class="w-full h-full object-cover">
         </div>
 
         <!-- Hero Text content -->
@@ -440,11 +456,32 @@ gtag('config', 'G-2M6V79H761');
 
     <script>
         window.addEventListener("load", () => {
+            // 1. Initialize Lenis smooth scroll
+            const lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smoothWheel: true,
+                autoRaf: false,
+                anchors: true,
+            });
+
+            // 2. Register GSAP ScrollTrigger
             gsap.registerPlugin(ScrollTrigger);
+
+            // 3. Sync Lenis scroll events → ScrollTrigger
+            lenis.on('scroll', ScrollTrigger.update);
+
+            // 4. Drive Lenis raf from GSAP ticker (single animation loop)
+            gsap.ticker.add((time) => {
+                lenis.raf(time * 1000);
+            });
+
+            // 5. Disable GSAP lag smoothing so scroll stays responsive
+            gsap.ticker.lagSmoothing(0);
 
             // General GSAP Fade Up Animations
             gsap.utils.toArray('.gsap-fade-up').forEach(element => {
-                gsap.fromTo(element, 
+                gsap.fromTo(element,
                     { y: 40, opacity: 0 },
                     { y: 0, opacity: 1, duration: 1.2, ease: "power3.out",
                       scrollTrigger: {
@@ -463,7 +500,7 @@ gtag('config', 'G-2M6V79H761');
                 const img = container.querySelector('img');
                 const src = img.src;
                 const alt = img.alt;
-                
+
                 // Hide the original image
                 img.style.display = 'none';
 
@@ -475,7 +512,7 @@ gtag('config', 'G-2M6V79H761');
                 for(let i = 0; i < cols; i++) {
                     const wrapper = document.createElement('div');
                     wrapper.className = 'absolute inset-0 overflow-hidden';
-                    
+
                     // Create vertical slices using clip-path
                     const left = (i / cols) * 100;
                     const right = 100 - ((i + 1) / cols) * 100;
@@ -486,7 +523,7 @@ gtag('config', 'G-2M6V79H761');
                     innerImg.src = src;
                     innerImg.alt = alt;
                     innerImg.className = 'absolute w-full object-cover';
-                    
+
                     // Make image taller to prevent empty edges during scroll translation
                     innerImg.style.height = '140%';
                     innerImg.style.top = '-20%';
