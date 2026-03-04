@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello San Diego | Mock Sites</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card-hover { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 32px 64px -16px rgba(0,0,0,0.15); }
+        .img-scale { transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-hover:hover .img-scale { transform: scale(1.05); }
+        .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .fade-in-delay-1 { animation-delay: 0.15s; }
+        .fade-in-delay-2 { animation-delay: 0.3s; }
+        .fade-in-delay-3 { animation-delay: 0.45s; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen antialiased">
+
+    <!-- Header -->
+    <header class="fade-in fixed top-0 left-0 right-0 z-50 px-6 lg:px-12 py-6">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-center">
+                    <span class="text-xs font-bold tracking-tight">HS</span>
+                </div>
+                <span class="text-sm font-medium tracking-wide text-white/70">Hello San Diego</span>
+            </div>
+            <span class="text-xs text-white/40 tracking-wider uppercase">Mock Sites Directory</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="relative min-h-screen flex flex-col justify-center px-6 lg:px-12 pt-24 pb-16">
+        <div class="max-w-7xl mx-auto w-full">
+
+            <!-- Title Block -->
+            <div class="fade-in mb-20">
+                <p class="text-xs font-semibold tracking-[0.25em] text-white/40 uppercase mb-6">Design Portfolio</p>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight leading-[0.95] max-w-4xl">
+                    Client
+                    <span class="text-white/30">Mock</span><br>
+                    Sites
+                </h1>
+                <p class="mt-8 text-base text-white/50 max-w-md leading-relaxed">
+                    Preview sites for client review. Select a project below to view the full design.
+                </p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+                <!-- Nexus Card -->
+                <a href="/nexus/" class="fade-in fade-in-delay-1 card-hover group block rounded-2xl overflow-hidden bg-[#141414] border border-white/[0.06]">
+                    <div class="aspect-[16/10] overflow-hidden bg-[#1a1a1a]">
+                        <img
+                            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/e4514c63-6bbd-4f90-a84b-21d5681df87d_1600w.jpg"
+                            alt="Nexus Architecture"
+                            class="img-scale w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                        >
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-2xl font-medium tracking-tight">Nexus Architecture</h2>
+                            <svg class="w-5 h-5 text-white/30 group-hover:text-white/70 transition-colors -rotate-45 group-hover:rotate-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-white/40 leading-relaxed">
+                            Real estate consultancy with warm earth tones, GSAP scroll animations, and bold typographic presence.
+                        </p>
+                        <div class="flex gap-2 mt-6">
+                            <span class="text-[10px] font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-white/10 text-white/40">Tailwind</span>
+                            <span class="text-[10px] font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-white/10 text-white/40">GSAP</span>
+                            <span class="text-[10px] font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-white/10 text-white/40">Static</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Novera Card -->
+                <a href="/novera/" class="fade-in fade-in-delay-2 card-hover group block rounded-2xl overflow-hidden bg-[#141414] border border-white/[0.06]">
+                    <div class="aspect-[16/10] overflow-hidden bg-[#1a1a1a]">
+                        <img
+                            src="https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/25941fa9-bf93-4893-80aa-717a659452dc_800w.webp"
+                            alt="Novera Architectural Living"
+                            class="img-scale w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                        >
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-2xl font-medium tracking-tight">Novera</h2>
+                            <svg class="w-5 h-5 text-white/30 group-hover:text-white/70 transition-colors -rotate-45 group-hover:rotate-0 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-white/40 leading-relaxed">
+                            Architectural living platform with refined off-white palette, smooth fade-in animations, and modern editorial layout.
+                        </p>
+                        <div class="flex gap-2 mt-6">
+                            <span class="text-[10px] font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-white/10 text-white/40">Tailwind</span>
+                            <span class="text-[10px] font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-white/10 text-white/40">CSS Anim</span>
+                            <span class="text-[10px] font-medium tracking-wider uppercase px-3 py-1 rounded-full border border-white/10 text-white/40">Static</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="fade-in fade-in-delay-3 px-6 lg:px-12 py-8 border-t border-white/[0.06]">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-xs text-white/30">
+            <span>&copy; 2025 Hello San Diego</span>
+            <span>Mock Sites for Client Review</span>
+        </div>
+    </footer>
+
+</body>
+</html>
