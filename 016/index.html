@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello San Diego — Your Guide to America's Finest City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:rgb(10,18,20);
+  --teal:rgb(0,77,77);
+  --teal-light:rgb(0,102,102);
+  --teal-deep:rgb(0,56,58);
+  --cream:rgb(217,213,197);
+  --cream70:rgba(217,213,197,.7);
+  --cream15:rgba(217,213,197,.15);
+  --cream08:rgba(217,213,197,.08);
+  --cream04:rgba(217,213,197,.04);
+  --dim:rgba(240,239,234,.5);
+  --dim30:rgba(240,239,234,.3);
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);margin:0;font-family:'Geist',sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{text-decoration:none;color:inherit}
+
+/* ═══ FULL-WIDTH WRAPPER — content constrained, backgrounds bleed ═══ */
+main{background:var(--navy);display:flex;flex-direction:column;align-items:center;gap:100px;padding:0 0 100px;width:100%}
+.content{width:100%;max-width:1118px;margin:0 auto;padding:0 20px}
+
+/* ═══ NAVBAR ═══ */
+.nb{position:fixed;top:0;left:0;right:0;width:100%;height:80px;z-index:100;background:transparent;transition:background .4s,backdrop-filter .4s}
+.nb.s{background:rgba(10,18,20,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.nb nav{max-width:1118px;margin:0 auto;height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.nl{display:flex;align-items:center;gap:10px}
+.nl svg{width:30px;height:30px}
+.nl span{font-size:30px;font-weight:500;color:var(--cream);letter-spacing:-1.2px}
+.ncenter{display:flex;gap:36px}
+.ncenter a{font-size:14px;font-weight:400;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;transition:color .3s}
+.ncenter a:hover{color:var(--cream)}
+.cta-btn{width:221px;height:60px;background:var(--cream);display:flex;align-items:center;padding:5px 5px 5px 24px;gap:24px;border:none;cursor:pointer;transition:opacity .2s}
+.cta-btn:hover{opacity:.92}
+.cta-btn>span{font-family:'Geist',sans-serif;font-size:18px;font-weight:500;color:var(--navy)}
+.ib{width:70px;height:50px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.ib i{display:block;width:18px;height:1.5px;background:var(--cream)}
+
+/* ═══ HERO — full bleed ═══ */
+.hero{width:100%;height:100vh;min-height:750px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(10,18,20,.3) 0%,rgba(10,18,20,.05) 30%,rgba(10,18,20,.5) 80%,rgba(10,18,20,.97) 100%),url('https://images.unsplash.com/photo-1538097304804-2a1b932466a9?w=1600&q=80') center/cover no-repeat}
+.hc{width:100%;max-width:1078px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;z-index:1;padding:140px 20px 50px}
+.ht{text-align:center}
+.ht p{font-size:16px;font-weight:400;color:var(--dim);letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;line-height:22.4px}
+h1{font-size:96px;font-weight:500;color:var(--cream);letter-spacing:-5.76px;line-height:86.4px;text-transform:uppercase;text-align:center;margin:0}
+.hm{display:flex;flex-direction:column;align-items:center;gap:40px}
+.hdesc{width:400px;text-align:center;font-size:16px;font-weight:400;color:var(--cream);line-height:22.4px}
+.hs{display:flex;gap:60px}
+.stat{text-align:center}
+.stat-v{font-size:28px;font-weight:500;color:var(--cream);letter-spacing:-.56px;line-height:30.8px}
+.stat-l{font-size:14px;font-weight:400;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.sd{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:16px;color:var(--cream);line-height:22.4px;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.sd-sq{width:20px;height:20px;background:var(--cream)}
+
+/* ═══ SEARCH ═══ */
+.ss{width:100%;max-width:1078px;margin:0 auto;padding:0 20px;margin-top:-40px;position:relative;z-index:2}
+.sb{display:flex;align-items:center;background:rgba(217,213,197,.05);border:1px solid var(--cream15);backdrop-filter:blur(16px);position:relative}
+.sb input{flex:1;height:68px;background:0;border:0;outline:0;font-family:'Geist',sans-serif;font-size:16px;font-weight:400;color:var(--cream);padding:0 28px;line-height:22.4px}
+.sb input::placeholder{color:var(--dim30)}
+.sp{display:flex;gap:6px;padding-right:6px}
+.sp button{padding:8px 16px;font-family:'Geist',sans-serif;font-size:13px;font-weight:400;color:var(--dim);background:0;border:1px solid var(--cream15);cursor:pointer;white-space:nowrap;transition:all .25s}
+.sp button:hover{background:var(--cream08);color:var(--cream);border-color:var(--cream70)}
+.sg{width:68px;height:68px;background:var(--cream);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.sg:hover{background:rgb(230,226,212)}
+.sg svg{width:20px;height:20px}
+.sr{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,18,20,.97);border:1px solid var(--cream15);border-top:0;backdrop-filter:blur(20px);max-height:360px;overflow-y:auto;z-index:50}
+.sr.a{display:block}
+.sri{padding:16px 28px;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--cream08);cursor:pointer;transition:background .15s}
+.sri:hover{background:var(--cream08)}
+.sri-t{font-size:11px;font-weight:500;color:var(--navy);background:var(--cream);padding:2px 8px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.sri-n{font-size:16px;font-weight:400;color:var(--cream);line-height:22.4px}
+.sri-s{font-size:14px;font-weight:400;color:var(--dim);margin-left:auto;white-space:nowrap}
+
+/* ═══ SECTION STRUCTURE ═══ */
+.sh{display:flex;flex-direction:column;align-items:center;gap:20px;margin-bottom:50px}
+.sl{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px}
+h2{font-size:58px;font-weight:500;color:var(--cream);letter-spacing:-2.32px;line-height:52.2px;text-transform:uppercase;text-align:center;margin:0}
+h3{font-size:46px;font-weight:500;color:var(--cream);letter-spacing:-1.84px;line-height:41.4px;text-transform:uppercase;margin:0}
+h5{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px;text-align:center;margin:0}
+.bp{font-size:16px;font-weight:400;color:var(--cream);line-height:22.4px;text-align:center}
+
+/* ═══ ABOUT ═══ */
+.about-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:50px}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;width:100%;max-width:900px;height:600px}
+.ai-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.at{width:100%;max-width:450px;display:flex;flex-direction:column;align-items:center;gap:30px}
+
+/* ═══ NEIGHBORHOODS ═══ */
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.hd-c{position:relative;overflow:hidden;cursor:pointer;height:357px}
+.hd-c.f{height:536px}
+.hd-c img{width:100%;height:100%;object-fit:cover;transition:transform .7s;display:block}
+.hd-c:hover img{transform:scale(1.05)}
+.ho{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,18,20,.82) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px;gap:6px}
+.htg{align-self:flex-start;font-size:12px;font-weight:500;color:var(--navy);background:var(--cream);padding:4px 12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.ct{font-size:28px;font-weight:400;color:var(--cream);letter-spacing:-.56px;line-height:30.8px}
+.cs{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px;max-width:380px}
+
+/* ═══ DINING — full-width bg band ═══ */
+.dining-band{width:100%;background:var(--cream04);padding:0}
+.dr{max-width:1118px;margin:0 auto;display:flex;height:670px}
+.dr>img{width:50%;height:670px;object-fit:cover;flex-shrink:0}
+.db{flex:1;display:flex;flex-direction:column;justify-content:center;padding:60px 50px;gap:28px}
+.db .sl{text-align:left}.db h3{text-align:left}
+.db>p{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px;max-width:420px}
+.dl{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.dli{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--cream15)}
+.dli:first-child{padding-top:0}
+.dli:last-child{border-bottom:0;padding-bottom:0}
+.dli-n{font-size:18px;font-weight:500;color:var(--cream)}
+.dli-t{font-size:14px;font-weight:400;color:var(--dim)}
+.dli-h{margin-left:auto;font-size:13px;font-weight:400;color:var(--cream70);white-space:nowrap}
+
+/* ═══ EVENTS ═══ */
+.el{display:flex;flex-direction:column;width:100%}
+.er{display:flex;align-items:flex-start;padding:32px 0;border-bottom:1px solid var(--cream15);gap:36px}
+.er:first-child{border-top:1px solid var(--cream15)}
+.ed{width:90px;flex-shrink:0}
+.ed-m{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px;text-transform:uppercase;letter-spacing:1px}
+.ed-d{font-size:46px;font-weight:500;color:var(--cream);letter-spacing:-1.84px;line-height:41.4px}
+.ei{flex:1}
+.ei-t{font-size:28px;font-weight:400;color:var(--cream);letter-spacing:-.56px;line-height:30.8px}
+.ei-l{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px;margin-top:6px}
+.ei-d{font-size:16px;font-weight:400;color:var(--cream70);line-height:22.4px;margin-top:12px;max-width:580px}
+.et{font-size:14px;font-weight:400;color:var(--dim);border:1px solid var(--cream15);padding:6px 14px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;align-self:flex-start}
+
+/* ═══ QUOTE — full-width teal band ═══ */
+.quote-band{width:100%;background:var(--teal-deep);padding:80px 20px}
+.qb{max-width:1078px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:30px}
+.qm{font-size:120px;font-weight:300;color:rgba(217,213,197,.15);line-height:.6}
+.tq{font-size:28px;font-weight:400;color:var(--cream);letter-spacing:-.56px;line-height:30.8px;text-align:center;max-width:680px}
+.tn{font-size:16px;font-weight:400;color:var(--cream);line-height:22.4px}
+.tr{font-size:16px;font-weight:400;color:var(--cream70);line-height:22.4px}
+
+/* ═══ TIPS ═══ */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.tc{background:var(--cream08);border:1px solid var(--cream15);padding:40px 28px;display:flex;flex-direction:column;gap:18px;transition:border-color .3s,background .3s}
+.tc:hover{border-color:rgba(217,213,197,.3);background:rgba(217,213,197,.06)}
+.tc-n{font-size:46px;font-weight:500;color:rgba(0,77,77,.4);letter-spacing:-1.84px;line-height:41.4px}
+.tc-t{font-size:18px;font-weight:500;color:var(--cream);line-height:24px}
+.tc-p{font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px}
+
+/* ═══ GALLERY ═══ */
+.gg{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:10px;width:100%}
+.gg img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.gg img:hover{opacity:.85}
+.gt{grid-row:1/3}
+
+/* ═══ FOOTER CTA ═══ */
+.fc{width:100%;max-width:1078px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:30px;padding:0 20px}
+.rt{font-size:16px;font-weight:400;color:var(--cream);line-height:22.4px;display:flex;align-items:center;gap:10px}
+.cta-row{display:flex;gap:30px;margin-top:10px}
+.bc{height:60px;padding:0 36px;background:var(--cream);border:0;cursor:pointer;font-family:'Geist',sans-serif;font-size:18px;font-weight:500;color:var(--navy);display:flex;align-items:center;transition:opacity .2s}
+.bc:hover{opacity:.9}
+.bgo{height:60px;padding:0 36px;background:0;border:1px solid var(--cream15);cursor:pointer;font-family:'Geist',sans-serif;font-size:18px;font-weight:500;color:var(--cream);display:flex;align-items:center;transition:border-color .2s}
+.bgo:hover{border-color:var(--cream)}
+
+/* ═══ FOOTER — full-width teal bg ═══ */
+.footer-wrap{width:100%;background:var(--teal-deep)}
+.fb{max-width:1118px;margin:0 auto;padding:50px 50px 0;display:flex;flex-direction:column;gap:100px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:50px 40px}
+.fbl{font-size:16px;font-weight:400;color:var(--cream70);line-height:22.4px;margin-bottom:20px}
+.fnl{display:flex;flex-direction:column;gap:8px}
+.fnl a{font-size:40px;font-weight:500;color:var(--cream);text-transform:uppercase;line-height:1.15;transition:opacity .2s}
+.fnl a:hover{opacity:.6}
+.fcl{font-size:18px;font-weight:500;color:var(--cream);display:block;margin-bottom:6px;transition:opacity .2s}
+.fcl:hover{opacity:.6}
+.faddr{font-size:16px;font-weight:400;color:var(--cream70);line-height:22.4px;margin-top:16px}
+.fabout{font-size:16px;font-weight:400;color:var(--cream70);line-height:22.4px;max-width:400px}
+h1.fl{font-size:120px;font-weight:500;letter-spacing:-7.2px;line-height:96px;color:var(--cream);text-transform:uppercase;text-align:center;opacity:.12;white-space:nowrap;overflow:hidden}
+.fcb{display:flex;align-items:center;justify-content:space-between;padding:30px 0;border-top:1px solid rgba(217,213,197,.15)}
+.fsl{display:flex;gap:30px}
+.fsl a{font-size:16px;font-weight:400;color:var(--cream);text-transform:uppercase;letter-spacing:.5px;transition:opacity .2s}
+.fsl a:hover{opacity:.6}
+.fct{font-size:16px;font-weight:400;color:var(--cream70)}
+
+/* ═══ ANIMATIONS ═══ */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.v{opacity:1;transform:translateY(0)}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  h1{font-size:52px;letter-spacing:-3px;line-height:48px}
+  h2{font-size:34px;letter-spacing:-1.5px;line-height:32px}
+  h3{font-size:28px;letter-spacing:-1px;line-height:26px}
+  .ncenter{display:none}
+  .cta-btn{width:auto;padding:5px 5px 5px 16px;gap:12px}
+  .ib{width:50px;height:40px}
+  .ai-grid{grid-template-columns:1fr;height:auto}
+  .ai-grid img{height:320px}
+  .hg{grid-template-columns:1fr}
+  .hd-c,.hd-c.f{height:280px}
+  .dr{flex-direction:column;height:auto}
+  .dr>img{width:100%;height:320px}
+  .db{padding:40px 20px}
+  .tg{grid-template-columns:1fr}
+  .gg{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+  .gt{grid-row:auto}
+  .fg{grid-template-columns:1fr}
+  .fnl a{font-size:28px}
+  h1.fl{font-size:36px;letter-spacing:-2px;line-height:36px}
+  .hs{gap:28px}
+  .sp{display:none}
+  .ed-d{font-size:34px;letter-spacing:-1.2px;line-height:34px}
+  .cta-row{flex-direction:column;gap:12px}
+  .hdesc{width:100%;padding:0 20px}
+  .fb{padding:40px 20px 0}
+  .ei-t{font-size:22px;line-height:26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<div class="nb" id="nav">
+<nav>
+  <a href="#top" class="nl">
+    <svg viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="13.5" stroke="rgb(217,213,197)" stroke-width="1.2"/><path d="M15 3L15 27M3 15L27 15" stroke="rgb(217,213,197)" stroke-width=".8" opacity=".4"/><path d="M7 7L23 23M23 7L7 23" stroke="rgb(217,213,197)" stroke-width=".8" opacity=".25"/><circle cx="15" cy="15" r="3.5" fill="rgb(217,213,197)" opacity=".35"/></svg>
+    <span>Hello SD</span>
+  </a>
+  <div class="ncenter">
+    <a href="#explore">Explore</a>
+    <a href="#events">Events</a>
+    <a href="#dining">Dining</a>
+    <a href="#insights">Insights</a>
+  </div>
+  <a href="#cta" class="cta-btn"><span>EXPLORE SD</span><div class="ib"><i></i><i></i></div></a>
+</nav>
+</div>
+
+<main id="top">
+
+<!-- ═══ HERO — full bleed ═══ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hc">
+    <div class="ht"><p>America's Finest City</p><h1>Hello<br>San Diego</h1></div>
+    <div class="hm">
+      <p class="hdesc">70 miles of coastline. 150+ craft breweries. Year-round sunshine. Your guide to the neighborhoods, food, and culture that make SD unlike anywhere else.</p>
+      <div class="hs">
+        <div class="stat"><div class="stat-v">70+</div><div class="stat-l">Miles of Coast</div></div>
+        <div class="stat"><div class="stat-v">266</div><div class="stat-l">Sunny Days/Yr</div></div>
+        <div class="stat"><div class="stat-v">150+</div><div class="stat-l">Breweries</div></div>
+      </div>
+    </div>
+    <a href="#search" class="sd"><p>Scroll Down</p><div class="sd-sq"></div></a>
+  </div>
+</header>
+
+<!-- ═══ SEARCH ═══ -->
+<div class="ss" id="search">
+  <div class="sb">
+    <input type="text" placeholder="Search beaches, restaurants, events, neighborhoods…" id="si" autocomplete="off">
+    <div class="sp">
+      <button onclick="sset('Best fish tacos')">Fish Tacos</button>
+      <button onclick="sset('Sunset')">Sunsets</button>
+      <button onclick="sset('Music')">Live Music</button>
+      <button onclick="sset('Beer')">Craft Beer</button>
+    </div>
+    <button class="sg" onclick="srch()"><svg viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="6" stroke="rgb(10,18,20)" stroke-width="1.5"/><path d="M13 13l5 5" stroke="rgb(10,18,20)" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div class="sr" id="sres"></div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="content rv">
+  <div class="about-wrap">
+    <div class="sh"><p class="sl">/ Discover</p><h2>More Than<br>A Postcard</h2></div>
+    <div class="ai-grid">
+      <img src="https://images.unsplash.com/photo-1566140967404-b8b3932483f5?w=600&q=80" alt="San Diego coastline aerial">
+      <img src="https://images.unsplash.com/photo-1605723517503-3cadb5818a0c?w=600&q=80" alt="Balboa Park architecture">
+    </div>
+    <div class="at">
+      <h5>Beyond the beaches and tourist traps</h5>
+      <p class="bp">San Diego's dining scene is defined by proximity — to the Pacific and to Mexico. Fish landed in local waters appear on plates within hours. Tijuana's culinary influence flows north daily. The climate enables year-round outdoor dining, and a craft beer movement the city helped define for the entire country.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEIGHBORHOODS ═══ -->
+<section class="content rv" id="explore">
+  <div class="sh"><p class="sl">/ Neighborhoods</p><h2>Explore<br>The City</h2></div>
+  <div class="hg">
+    <div class="hd-c f"><img src="https://images.unsplash.com/photo-1562095241-8c6714fd4178?w=600&q=80" alt="North Park"><div class="ho"><span class="htg">Don't Miss</span><div class="ct">North Park</div><div class="cs">More restaurants per block than anywhere in the city. The 30th Street corridor is the heart of SD's food and craft beer culture.</div></div></div>
+    <div class="hd-c"><img src="https://images.unsplash.com/photo-1548041347-390744c58da4?w=600&q=80" alt="La Jolla"><div class="ho"><div class="ct">La Jolla</div><div class="cs">Sea cliffs, fine dining, and the best kayaking on the California coast.</div></div></div>
+    <div class="hd-c"><img src="https://images.unsplash.com/photo-1580655653885-65763b2597d0?w=600&q=80" alt="Little Italy"><div class="ho"><div class="ct">Little Italy</div><div class="cs">Saturday farmers market, aperitivo hour, and the complete neighborhood experience.</div></div></div>
+    <div class="hd-c f"><img src="https://images.unsplash.com/photo-1515896769750-31548aa180ed?w=600&q=80" alt="Convoy District"><div class="ho"><span class="htg">Local Secret</span><div class="ct">Convoy District</div><div class="cs">San Diego's underrated gem. Japanese, Korean, Chinese, Filipino, and Indian restaurants rivaling LA's San Gabriel Valley.</div></div></div>
+    <div class="hd-c"><img src="https://images.unsplash.com/photo-1519750783826-e2420f4d687f?w=600&q=80" alt="Ocean Beach"><div class="ho"><div class="ct">Ocean Beach</div><div class="cs">Classic coastal energy, come-as-you-are vibes, and rooftop brews at sunset.</div></div></div>
+    <div class="hd-c"><img src="https://images.unsplash.com/photo-1569959220744-ff553533f492?w=600&q=80" alt="Gaslamp Quarter"><div class="ho"><div class="ct">Gaslamp Quarter</div><div class="cs">16 blocks of Victorian architecture, expansive wine lists, and nightlife.</div></div></div>
+  </div>
+</section>
+
+<!-- ═══ DINING — full-width band ═══ -->
+<div class="dining-band rv" id="dining">
+  <div class="content" style="padding:0"><div class="sh" style="padding:60px 20px 0"><p class="sl">/ Eat & Drink</p><h2>The Dining<br>Scene</h2></div></div>
+  <div class="dr">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="San Diego dining">
+    <div class="db">
+      <p class="sl">/ Where to Eat Now</p>
+      <h3>Casual<br>Excellence</h3>
+      <p>Multiple James Beard semifinalists. A craft beer scene it helped define nationally. One of the most authentic Mexican food corridors in the US. And a 2026 openings pipeline among the strongest in years.</p>
+      <div class="dl">
+        <div class="dli"><span class="dli-n">Soichi</span><span class="dli-t">Omakase</span><span class="dli-h">University Heights</span></div>
+        <div class="dli"><span class="dli-n">Polite Provisions</span><span class="dli-t">Cocktails</span><span class="dli-h">North Park</span></div>
+        <div class="dli"><span class="dli-n">Trust</span><span class="dli-t">Cal-Italian</span><span class="dli-h">Hillcrest</span></div>
+        <div class="dli"><span class="dli-n">Sushi Ota</span><span class="dli-t">Sushi</span><span class="dli-h">Pacific Beach</span></div>
+        <div class="dli"><span class="dli-n">Lucien</span><span class="dli-t">12-Course Tasting</span><span class="dli-h">La Jolla</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUOTE — full-width teal band ═══ -->
+<div class="quote-band rv">
+  <div class="qb">
+    <div class="qm">&ldquo;</div>
+    <p class="tq">Michelin-worthy ingredients served in flip-flop-friendly environments. Ocean views without dress codes. The best meal might come from a strip mall next to a nail salon.</p>
+    <div style="text-align:center"><div class="tn">On San Diego's Food Culture</div><div class="tr">Why this city keeps surprising people</div></div>
+  </div>
+</div>
+
+<!-- ═══ EVENTS ═══ -->
+<section class="content rv" id="events">
+  <div class="sh"><p class="sl">/ What's Happening</p><h2>Upcoming<br>Events</h2></div>
+  <div class="el">
+    <div class="er"><div class="ed"><span class="ed-m">Apr</span><span class="ed-d">11</span></div><div class="ei"><div class="ei-t">Taste of Hillcrest</div><div class="ei-l">Hillcrest neighborhood, various restaurants</div><p class="ei-d">Over 25 restaurants participate in this self-guided culinary walking tour. Bites from sashimi to French bistro fare to classic American comfort food.</p></div><span class="et">Food</span></div>
+    <div class="er"><div class="ed"><span class="ed-m">Apr</span><span class="ed-d">23</span></div><div class="ei"><div class="ei-t">Without Walls (WOW) Festival</div><div class="ei-l">UC San Diego & various locations</div><p class="ei-d">Four days of immersive theatre, dance, and music. 20+ boundary-pushing experiences from acclaimed local and international artists.</p></div><span class="et">Arts</span></div>
+    <div class="er"><div class="ed"><span class="ed-m">Apr</span><span class="ed-d">24</span></div><div class="ei"><div class="ei-t">La Jolla Concours d'Elegance</div><div class="ei-l">La Jolla</div><p class="ei-d">The chic allure of La Jolla draws the finest automobiles — classic, luxury, and rare — for this annual coastal showcase.</p></div><span class="et">Auto</span></div>
+    <div class="er"><div class="ed"><span class="ed-m">Apr</span><span class="ed-d">25</span></div><div class="ei"><div class="ei-t">Mission Federal ArtWalk</div><div class="ei-l">Little Italy, Downtown</div><p class="ei-d">Southern California's largest art festival. Free, with 250+ artists, live music, food booths, and family activities across Little Italy.</p></div><span class="et">Festival</span></div>
+    <div class="er"><div class="ed"><span class="ed-m">Apr</span><span class="ed-d">25</span></div><div class="ei"><div class="ei-t">Barrio Logan Day</div><div class="ei-l">Barrio Logan</div><p class="ei-d">Free celebration of San Diego's Latino art and culture — traditional music, dance, lowrider car show, vendor booths, kids' workshops.</p></div><span class="et">Culture</span></div>
+    <div class="er"><div class="ed"><span class="ed-m">May</span><span class="ed-d">07</span></div><div class="ei"><div class="ei-t">Gator By The Bay</div><div class="ei-l">Spanish Landing Park</div><p class="ei-d">The largest Louisiana-themed festival west of the bayou. Four days, seven stages, 100+ performances, and 10,000 lbs of crawfish.</p></div><span class="et">Music</span></div>
+  </div>
+</section>
+
+<!-- ═══ INSIDER TIPS ═══ -->
+<section class="content rv" id="insights">
+  <div class="sh"><p class="sl">/ Insider Knowledge</p><h2>Tips From<br>The Locals</h2></div>
+  <div class="tg">
+    <div class="tc"><div class="tc-n">01</div><div class="tc-t">Skip Gaslamp for dinner</div><p class="tc-p">Great for nightlife, but locals eat in North Park, Little Italy, or Convoy District. That's where the real food lives — and the prices reflect it.</p></div>
+    <div class="tc"><div class="tc-n">02</div><div class="tc-t">Fish tacos are not Mexican food</div><p class="tc-p">They're SD's signature contribution to American cuisine. Invented locally, perfected over decades. Respect the distinction — try them everywhere.</p></div>
+    <div class="tc"><div class="tc-n">03</div><div class="tc-t">Convoy District is the move</div><p class="tc-p">Japanese, Korean, Chinese, Filipino, and Indian food in one stretch. Rivals LA's best Asian food corridors and locals have known for years.</p></div>
+    <div class="tc"><div class="tc-n">04</div><div class="tc-t">La Jolla Cove before 8am</div><p class="tc-p">By noon it's packed. Early mornings give you sea lions, clearer water, and the kind of light photographers chase across continents.</p></div>
+    <div class="tc"><div class="tc-n">05</div><div class="tc-t">Sunset Cliffs > everything</div><p class="tc-p">Most underrated sunset spot in SoCal. Walk south along the cliffs past the tourist overlooks. Bring a jacket — the wind picks up.</p></div>
+    <div class="tc"><div class="tc-n">06</div><div class="tc-t">Cross the border for lunch</div><p class="tc-p">Tijuana is 20 minutes away and having a massive culinary moment. Walk across, eat well for $15, be back by dinner. Get Global Entry first.</p></div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="content rv">
+  <div class="sh"><p class="sl">/ Gallery</p><h2>Scenes From<br>San Diego</h2></div>
+  <div class="gg">
+    <img class="gt" src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=700&q=80" alt="SD skyline at dusk">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="Pacific beach">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Food culture">
+    <img src="https://images.unsplash.com/photo-1596401057633-54a8fe8ef3db?w=500&q=80" alt="Waves">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80" alt="Restaurant">
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<div class="fc rv" id="cta">
+  <div class="rt"><span style="letter-spacing:3px">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>4.9 | Loved by 25K+ visitors</span></div>
+  <h2>Your Next Trip<br>Starts Here</h2>
+  <p style="font-size:16px;font-weight:400;color:var(--dim);line-height:22.4px;text-align:center;max-width:440px">Whether you're planning a weekend escape or a full week, San Diego rewards the curious. Start with a neighborhood. End with a sunset.</p>
+  <div class="cta-row"><a href="#explore" class="bc">Explore Neighborhoods</a><a href="#events" class="bgo">View Events</a></div>
+</div>
+
+</main>
+
+<!-- ═══ FOOTER — full-width teal ═══ -->
+<div class="footer-wrap">
+<footer class="fb">
+  <div class="fg">
+    <div><p class="fbl">/ Sitemap</p><div class="fnl"><a href="#top">Home</a><a href="#explore">Explore</a><a href="#events">Events</a><a href="#dining">Dining</a><a href="#insights">Insights</a></div></div>
+    <div><p class="fbl">/ Contact</p><a href="mailto:hello@hellosd.com" class="fcl">hello@hellosd.com</a><a href="tel:+16195550234" class="fcl">+1 (619) 555-0234</a><p class="faddr">Based in San Diego, California<br>An independent guide. No sponsored content.</p></div>
+    <div><p class="fbl">/ Destinations</p><a href="#" class="fcl">San Diego Zoo</a><a href="#" class="fcl">Balboa Park</a><a href="#" class="fcl">USS Midway Museum</a><a href="#" class="fcl">Petco Park</a><a href="#" class="fcl">Torrey Pines</a></div>
+    <div><p class="fbl">/ About</p><p class="fabout">Hello San Diego is an independent city guide built by locals who believe this city deserves more than generic travel advice. Real recommendations, real neighborhoods, real culture.</p></div>
+  </div>
+  <h1 class="fl">Hello San Diego</h1>
+  <div class="fcb">
+    <div class="fsl"><a href="#">Instagram</a><a href="#">Twitter(X)</a><a href="#">TikTok</a></div>
+    <span class="fct">&copy; 2026 Hello San Diego. All rights reserved.</span>
+  </div>
+</footer>
+</div>
+
+<script>
+// Navbar
+const n=document.getElementById('nav');
+window.addEventListener('scroll',()=>n.classList.toggle('s',window.scrollY>60));
+
+// Reveal
+const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>o.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+// Search index
+const D=[
+{t:'Beach',n:'La Jolla Cove',s:'La Jolla'},{t:'Beach',n:'Coronado Beach',s:'Coronado'},{t:'Beach',n:'Mission Beach & Boardwalk',s:'Mission Bay'},{t:'Beach',n:'Ocean Beach',s:'OB'},{t:'Beach',n:'Pacific Beach',s:'PB'},{t:'Beach',n:'Sunset Cliffs Natural Park',s:'Point Loma'},
+{t:'Food',n:'Soichi \u2014 Best Omakase in SD',s:'University Heights'},{t:'Food',n:'Sushi Ota \u2014 The Institution',s:'Pacific Beach'},{t:'Food',n:'Polite Provisions \u2014 James Beard Cocktails',s:'North Park'},{t:'Food',n:'Trust \u2014 California-Italian',s:'Hillcrest'},{t:'Food',n:'Lucien \u2014 12-Course Tasting Menu',s:'La Jolla'},{t:'Food',n:'Buona Forchetta \u2014 Wood-Fired Pizza',s:'South Park'},{t:'Food',n:'Books & Records \u2014 Jazz Supper Club',s:'Hillcrest'},{t:'Food',n:'The Admiral at NTC \u2014 Opening Summer 2026',s:'Point Loma'},{t:'Food',n:"Fish Tacos \u2014 SD's Signature Dish",s:'Citywide'},
+{t:'Beer',n:'Modern Times Beer',s:'North Park'},{t:'Beer',n:'Societe Brewing',s:'Kearny Mesa'},{t:'Beer',n:'Pure Project',s:'North Park'},{t:'Beer',n:'Mike Hess Brewing',s:'North Park'},
+{t:'Hood',n:'North Park \u2014 Food & Craft Beer Hub',s:'30th St Corridor'},{t:'Hood',n:'La Jolla \u2014 Coastal Fine Dining',s:'North'},{t:'Hood',n:'Little Italy \u2014 Saturday Market & Aperitivo',s:'Downtown'},{t:'Hood',n:'Convoy District \u2014 Asian Food Hub',s:'Kearny Mesa'},{t:'Hood',n:'Gaslamp Quarter \u2014 Nightlife & History',s:'Downtown'},{t:'Hood',n:'Ocean Beach \u2014 Laid-Back Coastal',s:'OB'},{t:'Hood',n:'Barrio Logan \u2014 Latino Art & Culture',s:'South'},
+{t:'Event',n:'Without Walls (WOW) Festival',s:'Apr 23\u201326'},{t:'Event',n:'Mission Federal ArtWalk',s:'Apr 25\u201326'},{t:'Event',n:'Barrio Logan Day',s:'Apr 25'},{t:'Event',n:"La Jolla Concours d'Elegance",s:'Apr 24\u201326'},{t:'Event',n:'Gator By The Bay',s:'May 7\u201310'},{t:'Event',n:'Adams Avenue Unplugged',s:'Apr 25'},{t:'Event',n:'SD Padres at Petco Park',s:'Mar\u2013Sep'},{t:'Event',n:'Flower Fields at Carlsbad Ranch',s:'Mar\u2013May'},
+{t:'See',n:'San Diego Zoo',s:'Balboa Park'},{t:'See',n:'USS Midway Museum',s:'Downtown'},{t:'See',n:'Balboa Park \u2014 17 Museums',s:'Central'},{t:'See',n:'Torrey Pines State Reserve',s:'La Jolla'},{t:'See',n:'Cabrillo National Monument',s:'Point Loma'},
+{t:'Sunset',n:'Sunset Cliffs',s:'Point Loma'},{t:'Sunset',n:'Scripps Pier',s:'La Jolla'},{t:'Sunset',n:'Harbor Island',s:'Downtown'},
+{t:'Music',n:'Belly Up Tavern',s:'Solana Beach'},{t:'Music',n:'Music Box San Diego',s:'Little Italy'},{t:'Music',n:'Humphreys Concerts By the Bay',s:'Shelter Island'},{t:'Music',n:'The Rady Shell at Jacobs Park',s:'Downtown'}
+];
+const inp=document.getElementById('si'),res=document.getElementById('sres');
+function sset(v){inp.value=v;srch();inp.focus()}
+function srch(){
+const q=inp.value.toLowerCase().trim();
+if(!q){res.classList.remove('a');return}
+const m=D.filter(d=>d.n.toLowerCase().includes(q)||d.t.toLowerCase().includes(q)||d.s.toLowerCase().includes(q)).slice(0,8);
+if(!m.length)res.innerHTML='<div class="sri"><span class="sri-n" style="color:var(--dim)">No results found. Try a different search.</span></div>';
+else res.innerHTML=m.map(x=>'<div class="sri"><span class="sri-t">'+x.t+'</span><span class="sri-n">'+x.n+'</span><span class="sri-s">'+x.s+'</span></div>').join('');
+res.classList.add('a');
+}
+inp.addEventListener('input',srch);
+inp.addEventListener('focus',()=>{if(inp.value)srch()});
+document.addEventListener('click',e=>{if(!e.target.closest('.sb'))res.classList.remove('a')});
+</script>
+</body>
+</html>

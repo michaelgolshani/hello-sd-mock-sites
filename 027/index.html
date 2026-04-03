@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello San Diego — Your Guide to Life in San Diego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{paper:'#f9f7f3',ink:'#1d1d1f',mute:'#6e6e73',light:'#aeaeb2',rule:'#d1d1d6',gold:'#D4A76A',navy:'#2C3E50'},fontFamily:{serif:['Lora','Georgia','serif'],sans:['Poppins','system-ui','sans-serif']}}}}
+</script>
+<style>
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+::selection{background:#D4A76A;color:#fff}
+body{font-family:'Poppins',sans-serif;background:#f9f7f3;color:#1d1d1f;overflow-x:hidden;font-size:14px}
+
+/* NEWSPAPER CORE: column rules, tight layout */
+.col-rule{border-right:1px solid #d1d1d6}
+.row-rule{border-bottom:1px solid #d1d1d6}
+
+/* Masthead */
+.masthead{font-family:'Lora',serif;text-align:center;border-top:4px double #1d1d1f;border-bottom:4px double #1d1d1f;padding:16px 0}
+.masthead h1{font-weight:700;font-size:48px;letter-spacing:0.02em;line-height:1}
+@media(min-width:768px){.masthead h1{font-size:64px}}
+
+/* Newspaper headline styles */
+.hl-1{font-family:'Lora',serif;font-weight:700;font-size:32px;line-height:1.15;letter-spacing:-0.01em}
+.hl-2{font-family:'Lora',serif;font-weight:600;font-size:22px;line-height:1.2}
+.hl-3{font-family:'Lora',serif;font-weight:600;font-size:16px;line-height:1.3}
+.byline{font-size:11px;font-weight:500;color:#6e6e73;text-transform:uppercase;letter-spacing:0.08em}
+.dateline{font-size:10px;color:#aeaeb2;font-weight:400}
+.body-text{font-family:'Lora',serif;font-size:14px;line-height:1.7;color:#1d1d1f}
+.deck{font-family:'Lora',serif;font-size:16px;font-weight:400;font-style:italic;color:#6e6e73;line-height:1.5}
+
+/* Category labels */
+.cat{font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#D4A76A}
+
+/* Classified-style entries */
+.classified{border-bottom:1px solid #d1d1d6;padding:10px 0}
+.classified:last-child{border-bottom:none}
+
+/* Tag cloud */
+.tag{display:inline-block;font-size:11px;padding:4px 10px;border:1px solid #d1d1d6;margin:3px;transition:all .2s;cursor:pointer}
+.tag:hover{background:#1d1d1f;color:#f9f7f3;border-color:#1d1d1f}
+
+/* Filter for newspaper */
+.nf{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:6px 12px;cursor:pointer;transition:all .2s;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;color:#aeaeb2}
+.nf:hover{color:#D4A76A}
+.nf.on{color:#1d1d1f;border-bottom-color:#D4A76A}
+
+.fade-up{opacity:0;transform:translateY(20px)}
+
+/* Print-style nav: masthead + category bar */
+#topbar{position:sticky;top:0;z-index:100;background:#f9f7f3;border-bottom:1px solid #d1d1d6}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     MASTHEAD — Like a real newspaper
+     ============================================ -->
+<header class="px-4 md:px-8 pt-4">
+  <div class="max-w-[1200px] mx-auto">
+    <!-- Date + tagline bar -->
+    <div class="flex items-center justify-between text-[10px] text-[#aeaeb2] uppercase tracking-widest py-2">
+      <span>Thursday, April 3, 2026</span>
+      <span>San Diego's Local Source</span>
+      <span class="hidden md:block">Vol. XII, No. 42</span>
+    </div>
+
+    <!-- Masthead -->
+    <div class="masthead my-2">
+      <h1>Hello San Diego</h1>
+    </div>
+
+    <!-- Category nav bar -->
+    <nav id="topbar" class="flex items-center justify-between py-2 mt-1">
+      <div class="flex items-center gap-6 overflow-x-auto hide-scrollbar">
+        <a href="#" class="text-[11px] font-semibold text-[#1d1d1f] tracking-wide uppercase whitespace-nowrap hover:text-[#D4A76A] transition">Home</a>
+        <a href="#neighborhoods" class="text-[11px] font-medium text-[#6e6e73] tracking-wide uppercase whitespace-nowrap hover:text-[#D4A76A] transition">Neighborhoods</a>
+        <a href="#listings" class="text-[11px] font-medium text-[#6e6e73] tracking-wide uppercase whitespace-nowrap hover:text-[#D4A76A] transition">Real Estate</a>
+        <a href="#articles" class="text-[11px] font-medium text-[#6e6e73] tracking-wide uppercase whitespace-nowrap hover:text-[#D4A76A] transition">Articles</a>
+        <a href="#things" class="text-[11px] font-medium text-[#6e6e73] tracking-wide uppercase whitespace-nowrap hover:text-[#D4A76A] transition">Things To Do</a>
+        <a href="#about" class="text-[11px] font-medium text-[#6e6e73] tracking-wide uppercase whitespace-nowrap hover:text-[#D4A76A] transition">About</a>
+      </div>
+      <a href="#contact" class="text-[11px] font-semibold text-[#D4A76A] tracking-wide uppercase whitespace-nowrap hidden sm:block">Contact →</a>
+    </nav>
+  </div>
+</header>
+
+
+<!-- ============================================
+     FRONT PAGE — Multi-column newspaper layout
+     Headlines spanning columns, mixed column widths
+     ============================================ -->
+<main class="px-4 md:px-8 py-8">
+  <div class="max-w-[1200px] mx-auto">
+
+    <!-- Lead Story: spans all columns -->
+    <div class="row-rule pb-6 mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Main story -->
+        <div class="lg:col-span-8">
+          <span class="cat">Real Estate · Breaking</span>
+          <h2 class="hl-1 text-[28px] md:text-[40px] mt-2 mb-3">San Diego Home Prices: What Buyers Need to Know in 2026</h2>
+          <p class="deck mb-4">The market is shifting. Here's what rising inventory and stable rates mean for your buying power right now.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80&fit=crop" alt="SD Real Estate" class="w-full h-[250px] object-cover mb-3">
+              <p class="body-text">San Diego's real estate market enters 2026 with a subtle but meaningful shift. Inventory has climbed steadily for three consecutive months, giving buyers more options and slightly more negotiating power than they've had since early 2022.</p>
+            </div>
+            <div>
+              <p class="body-text mb-4">Mortgage rates have stabilized in the mid-6% range, creating a window of relative predictability. For buyers who've been sitting on the sidelines, this combination of rising supply and stable financing may represent the best entry point in years.</p>
+              <p class="body-text mb-4">Meanwhile, sellers in prime neighborhoods like La Jolla and Del Mar continue to see strong demand, with well-priced homes still receiving multiple offers within the first week of listing.</p>
+              <div class="byline mt-4">By William Routt · February 12, 2026</div>
+              <div class="dateline">8 min read</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar: quick stats + secondary stories -->
+        <div class="lg:col-span-4 lg:border-l border-[#d1d1d6] lg:pl-6">
+          <!-- Market snapshot box -->
+          <div class="bg-[#1d1d1f] text-white p-5 mb-6">
+            <span class="text-[10px] font-bold tracking-widest uppercase text-[#D4A76A] block mb-3">Market Snapshot</span>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center border-b border-white/10 pb-2"><span class="text-xs text-white/60">Homes Sold (William)</span><span class="text-lg font-bold">500+</span></div>
+              <div class="flex justify-between items-center border-b border-white/10 pb-2"><span class="text-xs text-white/60">Years in SD</span><span class="text-lg font-bold">12</span></div>
+              <div class="flex justify-between items-center"><span class="text-xs text-white/60">Transaction Volume</span><span class="text-lg font-bold">$200M+</span></div>
+            </div>
+          </div>
+
+          <!-- Secondary stories -->
+          <div class="space-y-4">
+            <a href="#" class="block group">
+              <span class="cat">Neighborhoods</span>
+              <h3 class="hl-3 mt-1 group-hover:text-[#D4A76A] transition">Living in Encinitas: The Complete Guide</h3>
+              <p class="text-xs text-[#6e6e73] mt-1">Surf culture and small-town charm, 30 min north. <span class="dateline">10 min</span></p>
+            </a>
+            <div class="border-t border-[#d1d1d6]"></div>
+            <a href="#" class="block group">
+              <span class="cat">Things To Do</span>
+              <h3 class="hl-3 mt-1 group-hover:text-[#D4A76A] transition">Best Beaches for Families in SD County</h3>
+              <p class="text-xs text-[#6e6e73] mt-1">Calm waters, lifeguards, clean facilities. <span class="dateline">5 min</span></p>
+            </a>
+            <div class="border-t border-[#d1d1d6]"></div>
+            <a href="#" class="block group">
+              <span class="cat">Real Estate</span>
+              <h3 class="hl-3 mt-1 group-hover:text-[#D4A76A] transition">Should You Buy or Rent in SD? A 2026 Breakdown</h3>
+              <p class="text-xs text-[#6e6e73] mt-1"><span class="dateline">7 min</span></p>
+            </a>
+            <div class="border-t border-[#d1d1d6]"></div>
+            <a href="#" class="block group">
+              <span class="cat">Neighborhoods</span>
+              <h3 class="hl-3 mt-1 group-hover:text-[#D4A76A] transition">North Park vs. South Park: Which One?</h3>
+              <p class="text-xs text-[#6e6e73] mt-1"><span class="dateline">6 min</span></p>
+            </a>
+            <div class="border-t border-[#d1d1d6]"></div>
+            <a href="#" class="block group">
+              <span class="cat">San Diego News</span>
+              <h3 class="hl-3 mt-1 group-hover:text-[#D4A76A] transition">Trolley Extension Changes Game for East County</h3>
+              <p class="text-xs text-[#6e6e73] mt-1"><span class="dateline">4 min</span></p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================
+         NEIGHBORHOODS — Classified-style entries
+         ============================================ -->
+    <section id="neighborhoods" class="row-rule pb-8 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif font-bold text-xl tracking-tight">Neighborhoods</h2>
+        <div class="flex gap-2" id="nFilters">
+          <button class="nf on" data-filter="all" onclick="filterN('all')">All</button>
+          <button class="nf" data-filter="Coastal" onclick="filterN('Coastal')">Coastal</button>
+          <button class="nf" data-filter="Urban" onclick="filterN('Urban')">Urban</button>
+          <button class="nf" data-filter="North County" onclick="filterN('North County')">N. County</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0" id="nGrid">
+
+        <div class="n-item classified col-rule pr-4 md:pr-6" data-region="Coastal">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&q=80&fit=crop" alt="La Jolla" class="w-full h-[120px] object-cover mb-2">
+          <span class="cat">Coastal · $2.4M+</span>
+          <h3 class="hl-3 mt-1">La Jolla</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Coastal luxury, world-class beaches, fine dining, the iconic Cove. Walk Score 72 · 78 active listings · 42 DOM.</p>
+        </div>
+
+        <div class="n-item classified col-rule px-4 md:px-6" data-region="Urban">
+          <span class="cat">Urban · $875K</span>
+          <h3 class="hl-3 mt-1">North Park</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Craft beer, walkable streets, thriving arts scene. Perfect for young professionals who want urban energy.</p>
+        </div>
+
+        <div class="n-item classified col-rule px-4 md:px-6" data-region="Coastal">
+          <span class="cat">Island · $2.1M+</span>
+          <h3 class="hl-3 mt-1">Coronado</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Island living minutes from downtown. Historic Hotel Del, pristine beaches, tight-knit community.</p>
+        </div>
+
+        <div class="n-item classified pl-4 md:pl-6" data-region="North County">
+          <span class="cat">North County · $1.8M</span>
+          <h3 class="hl-3 mt-1">Encinitas</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Surf culture, farmers markets, and the kind of sunset that makes you forget your mortgage.</p>
+        </div>
+
+        <div class="n-item classified col-rule pr-4 md:pr-6 mt-4" data-region="Coastal">
+          <span class="cat">Coastal · $1.1M</span>
+          <h3 class="hl-3 mt-1">Pacific Beach</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Boardwalk living, beach bars, and an energy that never slows down. PB is where the social scene meets the sand.</p>
+        </div>
+
+        <div class="n-item classified col-rule px-4 md:px-6 mt-4" data-region="Urban">
+          <span class="cat">Urban · $750K</span>
+          <h3 class="hl-3 mt-1">Hillcrest</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Colorful, inclusive, full of character. Great restaurants, walkable streets, best people-watching in the city.</p>
+        </div>
+
+        <div class="n-item classified col-rule px-4 md:px-6 mt-4" data-region="Coastal">
+          <span class="cat">Coastal · $3.2M+</span>
+          <h3 class="hl-3 mt-1">Del Mar</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Horse racing, ocean bluffs, and understated luxury. Where affluence meets tranquility.</p>
+        </div>
+
+        <div class="n-item classified pl-4 md:pl-6 mt-4" data-region="Urban">
+          <span class="cat">Urban · $825K</span>
+          <h3 class="hl-3 mt-1">University Heights</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1 leading-relaxed">Quiet tree-lined streets with easy access to everything. Urban convenience without the noise.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================
+         REAL ESTATE LISTINGS — Dense text list
+         ============================================ -->
+    <section id="listings" class="row-rule pb-8 mb-8">
+      <h2 class="font-serif font-bold text-xl tracking-tight mb-2">Real Estate Listings</h2>
+      <p class="text-xs text-[#aeaeb2] mb-4">Active listings across San Diego County · Updated daily</p>
+
+      <!-- Search -->
+      <div class="flex flex-col md:flex-row gap-3 mb-6 border border-[#d1d1d6] p-3">
+        <input type="text" placeholder="Neighborhood, zip, or address..." class="flex-1 bg-transparent text-sm focus:outline-none placeholder-[#aeaeb2]">
+        <select class="text-xs text-[#6e6e73] bg-transparent border-l border-[#d1d1d6] pl-3 focus:outline-none"><option>Beds</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select>
+        <select class="text-xs text-[#6e6e73] bg-transparent border-l border-[#d1d1d6] pl-3 focus:outline-none"><option>Baths</option><option>1+</option><option>2+</option><option>3+</option></select>
+        <select class="text-xs text-[#6e6e73] bg-transparent border-l border-[#d1d1d6] pl-3 focus:outline-none"><option>Type</option><option>House</option><option>Condo</option></select>
+        <button class="bg-[#1d1d1f] text-white text-xs px-4 py-2 font-semibold">Search</button>
+      </div>
+
+      <!-- Dense listing table -->
+      <div class="text-xs">
+        <div class="grid grid-cols-12 gap-2 py-2 border-b-2 border-[#1d1d1f] font-semibold text-[#6e6e73] uppercase tracking-widest text-[9px]">
+          <div class="col-span-2">Price</div>
+          <div class="col-span-4">Address</div>
+          <div class="col-span-3">Details</div>
+          <div class="col-span-2">Area</div>
+          <div class="col-span-1">Status</div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 py-3 border-b border-[#d1d1d6] hover:bg-[#1d1d1f]/[0.02] cursor-pointer">
+          <div class="col-span-2 font-serif font-bold text-base">$2,400,000</div>
+          <div class="col-span-4">7824 Eads Ave, La Jolla</div>
+          <div class="col-span-3 text-[#6e6e73]">4 bd · 3 ba · 2,850 sf</div>
+          <div class="col-span-2 text-[#6e6e73]">La Jolla</div>
+          <div class="col-span-1"><span class="text-[9px] font-bold text-green-700">ACTIVE</span></div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 py-3 border-b border-[#d1d1d6] hover:bg-[#1d1d1f]/[0.02] cursor-pointer">
+          <div class="col-span-2 font-serif font-bold text-base">$1,250,000</div>
+          <div class="col-span-4">2348 University Ave, North Park</div>
+          <div class="col-span-3 text-[#6e6e73]">3 bd · 2 ba · 1,680 sf</div>
+          <div class="col-span-2 text-[#6e6e73]">North Park</div>
+          <div class="col-span-1"><span class="text-[9px] font-bold text-green-700">ACTIVE</span></div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 py-3 border-b border-[#d1d1d6] hover:bg-[#1d1d1f]/[0.02] cursor-pointer">
+          <div class="col-span-2 font-serif font-bold text-base">$875,000</div>
+          <div class="col-span-4">4521 Park Blvd, Univ. Heights</div>
+          <div class="col-span-3 text-[#6e6e73]">2 bd · 2 ba · 1,120 sf</div>
+          <div class="col-span-2 text-[#6e6e73]">Univ Heights</div>
+          <div class="col-span-1"><span class="text-[9px] font-bold text-green-700">ACTIVE</span></div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 py-3 border-b border-[#d1d1d6] hover:bg-[#1d1d1f]/[0.02] cursor-pointer">
+          <div class="col-span-2 font-serif font-bold text-base">$625,000</div>
+          <div class="col-span-4">3940 Gresham St #224, PB</div>
+          <div class="col-span-3 text-[#6e6e73]">1 bd · 1 ba · 720 sf</div>
+          <div class="col-span-2 text-[#6e6e73]">Pacific Beach</div>
+          <div class="col-span-1"><span class="text-[9px] font-bold text-green-700">ACTIVE</span></div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 py-3 border-b border-[#d1d1d6] hover:bg-[#1d1d1f]/[0.02] cursor-pointer">
+          <div class="col-span-2 font-serif font-bold text-base">$1,875,000</div>
+          <div class="col-span-4">1610 Sunset Cliffs Blvd, OB</div>
+          <div class="col-span-3 text-[#6e6e73]">3 bd · 2.5 ba · 2,100 sf</div>
+          <div class="col-span-2 text-[#6e6e73]">Ocean Beach</div>
+          <div class="col-span-1"><span class="text-[9px] font-bold text-green-700">ACTIVE</span></div>
+        </div>
+        <div class="grid grid-cols-12 gap-2 py-3 hover:bg-[#1d1d1f]/[0.02] cursor-pointer">
+          <div class="col-span-2 font-serif font-bold text-base">$950,000</div>
+          <div class="col-span-4">827 Fern Glen, Encinitas</div>
+          <div class="col-span-3 text-[#6e6e73]">3 bd · 2.5 ba · 1,450 sf</div>
+          <div class="col-span-2 text-[#6e6e73]">Encinitas</div>
+          <div class="col-span-1"><span class="text-[9px] font-bold text-green-700">ACTIVE</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================
+         THINGS TO DO — 3-column newspaper layout
+         ============================================ -->
+    <section id="things" class="row-rule pb-8 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif font-bold text-xl tracking-tight">Things To Do in San Diego</h2>
+        <div class="flex gap-2" id="ttdFilters">
+          <button class="nf on" data-filter="all" onclick="filterTTD('all')">All</button>
+          <button class="nf" data-filter="Food & Drink" onclick="filterTTD('Food & Drink')">Food</button>
+          <button class="nf" data-filter="Beaches" onclick="filterTTD('Beaches')">Beach</button>
+          <button class="nf" data-filter="Hiking" onclick="filterTTD('Hiking')">Hike</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-0" id="ttdGrid">
+        <div class="ttd-item col-rule pr-4 md:pr-6 pb-4 mb-4" data-category="Food & Drink">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=80&fit=crop" alt="Tacos" class="w-full h-[140px] object-cover mb-2">
+          <span class="cat">Food & Drink</span>
+          <h3 class="hl-3 mt-1">The 10 Best Taco Shops in San Diego (According to Locals)</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1">From Lucha Libre to Tacos El Gordo, where San Diegans actually go for carne asada.</p>
+          <div class="dateline mt-2">Feb 10, 2026 · 5 min</div>
+        </div>
+        <div class="ttd-item col-rule px-4 md:px-6 pb-4 mb-4" data-category="Beaches">
+          <span class="cat">Beaches</span>
+          <h3 class="hl-3 mt-1">5 Secret Beaches You've Never Heard Of</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1">Skip the tourists. These hidden gems require a short hike but reward you with empty sand.</p>
+          <div class="dateline mt-2">Feb 8, 2026 · 4 min</div>
+        </div>
+        <div class="ttd-item pl-4 md:pl-6 pb-4 mb-4" data-category="Breweries">
+          <span class="cat">Breweries</span>
+          <h3 class="hl-3 mt-1">North Park Brewery Crawl: A Perfect Saturday Route</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1">Hit 6 breweries in one walkable afternoon. Ranked by beer quality and vibes.</p>
+          <div class="dateline mt-2">Feb 5, 2026 · 6 min</div>
+        </div>
+        <div class="ttd-item col-rule pr-4 md:pr-6 pb-4" data-category="Hiking">
+          <span class="cat">Hiking</span>
+          <h3 class="hl-3 mt-1">Torrey Pines to Potato Chip Rock: 7 Hikes</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1">Coastal bluffs to inland peaks — the trails that make SD hikers obsessed.</p>
+          <div class="dateline mt-2">Feb 3, 2026 · 7 min</div>
+        </div>
+        <div class="ttd-item col-rule px-4 md:px-6 pb-4" data-category="Coffee Shops">
+          <span class="cat">Coffee Shops</span>
+          <h3 class="hl-3 mt-1">Best Cafes with WiFi for Remote Workers</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1">Great coffee, solid WiFi, enough outlets to keep your laptop alive.</p>
+          <div class="dateline mt-2">Jan 28, 2026 · 5 min</div>
+        </div>
+        <div class="ttd-item pl-4 md:pl-6 pb-4" data-category="Events">
+          <span class="cat">Events</span>
+          <h3 class="hl-3 mt-1">San Diego Events Calendar</h3>
+          <p class="text-[11px] text-[#6e6e73] mt-1">Concerts, food festivals, art walks, and outdoor markets — what's happening now.</p>
+          <div class="dateline mt-2">Updated monthly</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================
+         ABOUT + YOUTUBE + SIDEBAR
+         3-column layout: about | youtube | sidebar tags
+         ============================================ -->
+    <section id="about" class="row-rule pb-8 mb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- About William — 5 columns -->
+        <div class="lg:col-span-5 lg:col-rule lg:pr-6">
+          <div class="flex items-center gap-4 mb-4">
+            <img src="../william-routt-profile.png" alt="William" class="w-20 h-20 object-cover">
+            <div>
+              <h2 class="font-serif font-bold text-xl">William Routt</h2>
+              <p class="text-[10px] text-[#D4A76A] font-semibold uppercase tracking-widest">Broker · Hello San Diego</p>
+            </div>
+          </div>
+          <p class="body-text mb-3">I've been a San Diego real estate broker for 12 years, helping hundreds of families find their perfect neighborhood. But before I ever sold a home, I fell in love with San Diego as a place.</p>
+          <p class="body-text mb-4">That's why I started Hello San Diego — a media company that helps people discover and fall in love with San Diego the way I did.</p>
+          <div class="text-[11px] text-[#6e6e73] space-y-1">
+            <p><strong class="text-[#1d1d1f]">Video-First</strong> — Real walkthroughs, honest commentary</p>
+            <p><strong class="text-[#1d1d1f]">Hyperlocal</strong> — Best cortado, where to park at Moonlight Beach</p>
+            <p><strong class="text-[#1d1d1f]">No Pressure</strong> — Educate and guide, not push</p>
+            <p><strong class="text-[#1d1d1f]">Responsive</strong> — Usually within an hour</p>
+          </div>
+        </div>
+
+        <!-- YouTube — 4 columns -->
+        <div class="lg:col-span-4 lg:col-rule lg:px-6">
+          <span class="cat">YouTube Channel</span>
+          <h3 class="hl-2 mt-2 mb-3">Explore San Diego With Me</h3>
+          <p class="text-[12px] text-[#6e6e73] leading-relaxed mb-4">Every week I take you inside a different neighborhood — the streets, the food, the people, the vibe. No scripts. No stock footage. Just real San Diego.</p>
+          <div class="flex gap-6 mb-4">
+            <div><span class="font-serif font-bold text-2xl">15K+</span><div class="dateline">Subscribers</div></div>
+            <div><span class="font-serif font-bold text-2xl">200+</span><div class="dateline">Videos</div></div>
+          </div>
+          <a href="#" class="text-[11px] font-semibold text-red-600 uppercase tracking-widest hover:text-red-800 transition">Subscribe on YouTube →</a>
+        </div>
+
+        <!-- Sidebar: Popular Topics tag cloud -->
+        <div class="lg:col-span-3 lg:pl-6">
+          <span class="text-[10px] font-bold text-[#aeaeb2] uppercase tracking-widest block mb-3">Popular Topics</span>
+          <div>
+            <span class="tag">La Jolla Real Estate</span>
+            <span class="tag">North Park Living</span>
+            <span class="tag">First-Time Buyer</span>
+            <span class="tag">SD Market Trends</span>
+            <span class="tag">Coastal vs. Urban</span>
+            <span class="tag">Del Mar Homes</span>
+            <span class="tag">Encinitas Guide</span>
+            <span class="tag">Coronado</span>
+            <span class="tag">Hiking Trails</span>
+            <span class="tag">Best Tacos</span>
+            <span class="tag">Brewery Crawl</span>
+            <span class="tag">Remote Work Cafes</span>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="mt-8 border-t border-[#d1d1d6] pt-4">
+            <span class="cat">Newsletter</span>
+            <h4 class="hl-3 mt-1 mb-2">The Weekly SD Edit</h4>
+            <p class="text-[10px] text-[#6e6e73] mb-3">Local tips, new listings, neighborhood deep-dives. Every Friday. Join 2,000+ San Diegans.</p>
+            <div class="flex gap-1">
+              <input type="email" placeholder="your@email.com" class="flex-1 border border-[#d1d1d6] px-2 py-1.5 text-[11px] bg-transparent focus:outline-none focus:border-[#D4A76A]">
+              <button class="bg-[#1d1d1f] text-white px-3 py-1.5 text-[10px] font-semibold">Go</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================
+         CONTACT — Simple classified ad style
+         ============================================ -->
+    <section id="contact" class="pb-8 mb-8">
+      <div class="bg-[#1d1d1f] text-white p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-[#D4A76A] block mb-3">Let's Talk</span>
+          <h2 class="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to find your place in San Diego?</h2>
+          <p class="text-sm text-white/50 font-light mb-6">Whether you're thinking about buying, selling, or just exploring — I'd love to help.</p>
+          <div class="flex gap-4">
+            <a href="#" class="bg-[#D4A76A] text-[#1d1d1f] px-6 py-2.5 text-xs font-bold uppercase tracking-widest hover:bg-[#E8C99B] transition">Schedule a Call</a>
+            <a href="#" class="text-white/50 text-xs uppercase tracking-widest hover:text-white transition py-2.5">Message</a>
+          </div>
+        </div>
+        <div class="border-l border-white/10 pl-8 space-y-4">
+          <div>
+            <span class="text-[10px] text-white/30 uppercase tracking-widest">Never Miss a Listing</span>
+            <p class="text-xs text-white/40 mt-1">Save favorites and get instant alerts.</p>
+            <a href="#" class="text-[#D4A76A] text-xs font-semibold">Create Free Account →</a>
+          </div>
+          <div class="border-t border-white/10 pt-4">
+            <span class="text-[10px] text-white/30 uppercase tracking-widest">Not Sure Where to Start?</span>
+            <p class="text-xs text-white/40 mt-1">Tell me budget, vibe, commute.</p>
+            <a href="#" class="text-[#D4A76A] text-xs font-semibold">Chat With William →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+<!-- FOOTER — Newspaper style -->
+<footer class="border-t-4 border-double border-[#1d1d1f] px-4 md:px-8 py-8">
+  <div class="max-w-[1200px] mx-auto grid grid-cols-2 md:grid-cols-5 gap-6">
+    <div class="col-span-2 md:col-span-1">
+      <img src="../hello-sd-logo.png" alt="Hello SD" class="h-8 w-auto mb-3">
+      <p class="text-[10px] text-[#aeaeb2]">Your guide to life in San Diego.</p>
+      <div class="flex gap-3 mt-3">
+        <a href="#" class="text-[#aeaeb2] hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:youtube" width="16"></iconify-icon></a>
+        <a href="#" class="text-[#aeaeb2] hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:instagram" width="16"></iconify-icon></a>
+        <a href="#" class="text-[#aeaeb2] hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:tiktok" width="16"></iconify-icon></a>
+        <a href="#" class="text-[#aeaeb2] hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:linkedin" width="16"></iconify-icon></a>
+      </div>
+    </div>
+    <div><span class="text-[9px] font-bold text-[#aeaeb2] uppercase tracking-widest block mb-2">Neighborhoods</span><div class="space-y-1"><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">La Jolla</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">North Park</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Coronado</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Encinitas</a></div></div>
+    <div><span class="text-[9px] font-bold text-[#aeaeb2] uppercase tracking-widest block mb-2">Resources</span><div class="space-y-1"><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Search Homes</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Things To Do</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Articles</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">About</a></div></div>
+    <div><span class="text-[9px] font-bold text-[#aeaeb2] uppercase tracking-widest block mb-2">Legal</span><div class="space-y-1"><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Privacy</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">Terms</a><a href="#" class="block text-[11px] text-[#6e6e73] hover:text-[#D4A76A] transition">DRE #01234567</a></div></div>
+    <div class="col-span-2 md:col-span-1 text-right">
+      <span class="text-[9px] text-[#aeaeb2]">&copy; 2026 Hello San Diego<br>All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- SCRIPTS -->
+<script>
+const lenis=new Lenis({duration:1.0,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),orientation:'vertical',smoothWheel:true});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>{lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+
+document.querySelectorAll('.fade-up').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}})});
+
+// Filters
+function filterN(r){document.querySelectorAll('#nFilters .nf').forEach(b=>b.classList.toggle('on',b.dataset.filter===r));document.querySelectorAll('.n-item').forEach(i=>i.style.display=(r==='all'||i.dataset.region===r)?'':'none')}
+function filterTTD(c){document.querySelectorAll('#ttdFilters .nf').forEach(b=>b.classList.toggle('on',b.dataset.filter===c));document.querySelectorAll('.ttd-item').forEach(i=>i.style.display=(c==='all'||i.dataset.category===c)?'':'none')}
+</script>
+</body>
+</html>

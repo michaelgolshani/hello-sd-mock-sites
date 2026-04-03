@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello San Diego — Your Guide to Life in San Diego</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{mustard:'#E5A93A','mustard-dark':'#C8922D','mustard-light':'#F2CC78',terra:'#C66B4A','terra-light':'#E0917A',sage:'#7B8F6B','sage-light':'#B5C4A8','sage-dark':'#5D7050',warmcream:'#FFF8EF','warmcream-dark':'#F5EBD8',brown:'#4A3728','brown-light':'#6B5A4D','brown-lighter':'#9A8B7D',navy:'#2C3E50'},fontFamily:{serif:['Libre Baskerville','Georgia','serif'],sans:['Source Sans 3','system-ui','sans-serif']}}}}
+</script>
+<style>
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+::selection{background:#E5A93A;color:#4A3728}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:#FFF8EF}
+::-webkit-scrollbar-thumb{background:#E5A93A;border-radius:99px}
+body{background:#FFF8EF}
+
+.sr{opacity:0;transform:translateY(20px)}
+.retro-card{background:#FFFBF5;border:2px solid #F5EBD8;border-radius:24px;transition:all 0.35s ease}
+.retro-card:hover{border-color:#E5A93A;transform:translateY(-4px);box-shadow:0 8px 28px rgba(74,55,40,0.08)}
+.retro-badge{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:600}
+.badge-mustard{background:#E5A93A20;color:#C8922D}
+.badge-terra{background:#C66B4A20;color:#C66B4A}
+.badge-sage{background:#7B8F6B20;color:#5D7050}
+.sunset-grad{background:linear-gradient(135deg,#E5A93A 0%,#C66B4A 50%,#E87461 100%)}
+.fp{transition:all 0.3s ease;border-radius:999px;border:2px solid #F5EBD8}
+.fp.active{background:#4A3728;color:#FFF8EF;border-color:#4A3728}
+.fp:not(.active){background:#FFFBF5}
+.fp:not(.active):hover{border-color:#E5A93A}
+.tb{transition:all 0.3s ease}
+.tb.active{color:#4A3728;border-bottom:3px solid #E5A93A}
+.mob-d{transform:translateX(100%);transition:transform 0.35s ease}
+.mob-d.open{transform:translateX(0)}
+</style>
+</head>
+<body class="text-brown antialiased font-sans">
+
+<!-- NAV — Thick Retro Topbar -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 bg-mustard transition-transform duration-300">
+  <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+    <a href="#home"><img src="../hello-sd-logo.png" alt="Hello SD" class="h-12 w-auto"></a>
+    <div class="hidden md:flex items-center gap-2">
+      <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-semibold text-brown hover:bg-brown hover:text-warmcream transition-colors">Home</a>
+      <a href="#explore" class="px-4 py-1.5 rounded-full text-sm font-semibold text-brown hover:bg-brown hover:text-warmcream transition-colors">Explore</a>
+      <a href="#search-homes" class="px-4 py-1.5 rounded-full text-sm font-semibold text-brown hover:bg-brown hover:text-warmcream transition-colors">Homes</a>
+      <a href="#things-to-do" class="px-4 py-1.5 rounded-full text-sm font-semibold text-brown hover:bg-brown hover:text-warmcream transition-colors">Things To Do</a>
+      <a href="#articles" class="px-4 py-1.5 rounded-full text-sm font-semibold text-brown hover:bg-brown hover:text-warmcream transition-colors">Articles</a>
+      <a href="#about" class="px-4 py-1.5 rounded-full text-sm font-semibold text-brown hover:bg-brown hover:text-warmcream transition-colors">About</a>
+    </div>
+    <a href="#about" class="hidden md:inline-flex px-5 py-2 bg-brown text-warmcream text-sm font-bold rounded-full hover:bg-terra transition-colors">Let's Chat</a>
+    <button id="mb" class="md:hidden p-2"><iconify-icon icon="ph:list" width="22" class="text-brown"></iconify-icon></button>
+  </div>
+</nav>
+<div id="md" class="mob-d fixed inset-0 z-[60] bg-warmcream flex flex-col items-center justify-center gap-5">
+  <button id="mx" class="absolute top-5 right-5 p-2"><iconify-icon icon="ph:x" width="24" class="text-brown"></iconify-icon></button>
+  <a href="#home" class="ml text-2xl font-serif font-bold text-brown">Home</a><a href="#explore" class="ml text-2xl font-serif font-bold text-brown">Explore</a><a href="#search-homes" class="ml text-2xl font-serif font-bold text-brown">Homes</a><a href="#things-to-do" class="ml text-2xl font-serif font-bold text-brown">Things To Do</a><a href="#articles" class="ml text-2xl font-serif font-bold text-brown">Articles</a><a href="#about" class="ml text-2xl font-serif font-bold text-brown">About</a>
+  <a href="#about" class="mt-4 px-8 py-3 bg-mustard text-brown rounded-full font-bold">Let's Chat</a>
+</div>
+
+<!-- ═══════════════ PAGE 1: HOMEPAGE ═══════════════ -->
+
+<!-- Hero — Warm Photo with Retro Rounded Search -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1538097304804-2a1b932466a9?w=1600&q=80" alt="San Diego" class="absolute inset-0 w-full h-full object-cover" style="filter:saturate(1.2) sepia(0.15) brightness(1.05)">
+  <div class="absolute inset-0 bg-gradient-to-r from-warmcream/85 via-warmcream/50 to-transparent"></div>
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-32">
+    <div class="max-w-lg sr">
+      <span class="retro-badge badge-mustard mb-4 inline-flex">&#x2600;&#xFE0F; San Diego's Local Source</span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-brown leading-[1.1] mb-5">Your <em class="text-terra">Groovy</em> Guide to San Diego</h1>
+      <p class="text-brown-light text-lg leading-relaxed mb-8">Neighborhoods, homes, local eats, hidden beaches, and everything in between — curated by someone who actually lives here.</p>
+      <div class="flex bg-white rounded-full overflow-hidden shadow-lg border-2 border-mustard/30">
+        <input type="text" placeholder="Search by neighborhood, zip, or address..." class="flex-1 px-5 py-4 bg-transparent text-sm outline-none placeholder:text-brown-lighter">
+        <button class="px-7 py-4 sunset-grad text-white text-sm font-bold rounded-r-full hover:opacity-90 transition-opacity">SEARCH</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Neighborhoods -->
+<section class="py-20 md:py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-end justify-between mb-12 sr">
+      <div><span class="retro-badge badge-sage mb-3 inline-flex">&#x1F3D8;&#xFE0F; Neighborhoods</span><h2 class="font-serif text-3xl md:text-4xl font-bold text-brown mt-2">Find Your Vibe</h2></div>
+      <a href="#explore" class="text-terra text-sm font-semibold hover:text-mustard-dark transition-colors hidden md:block">All Neighborhoods &rarr;</a>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="retro-card overflow-hidden cursor-pointer group sr">
+        <div class="relative overflow-hidden aspect-[4/3]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="La Jolla" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:saturate(1.1) sepia(0.08)"><span class="absolute top-3 left-3 retro-badge bg-mustard text-brown">Coastal</span></div>
+        <div class="p-5"><h3 class="font-serif text-xl font-bold text-brown">La Jolla</h3><p class="text-brown-lighter text-xs mt-1">Median $2.4M+</p><p class="text-brown-light text-sm mt-2 leading-relaxed">Coastal luxury meets California cool. Sunsets that never get old.</p></div>
+      </div>
+      <div class="retro-card overflow-hidden cursor-pointer group sr">
+        <div class="relative overflow-hidden aspect-[4/3]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&q=80" alt="North Park" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:saturate(1.1) sepia(0.08)"><span class="absolute top-3 left-3 retro-badge bg-sage text-white">Urban</span></div>
+        <div class="p-5"><h3 class="font-serif text-xl font-bold text-brown">North Park</h3><p class="text-brown-lighter text-xs mt-1">Median $875K</p><p class="text-brown-light text-sm mt-2 leading-relaxed">Craft beer, street art, and the best tacos in the city.</p></div>
+      </div>
+      <div class="retro-card overflow-hidden cursor-pointer group sr">
+        <div class="relative overflow-hidden aspect-[4/3]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?w=600&q=80" alt="Coronado" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:saturate(1.1) sepia(0.08)"><span class="absolute top-3 left-3 retro-badge bg-terra text-white">Island</span></div>
+        <div class="p-5"><h3 class="font-serif text-xl font-bold text-brown">Coronado</h3><p class="text-brown-lighter text-xs mt-1">Median $2.1M+</p><p class="text-brown-light text-sm mt-2 leading-relaxed">Island vibes minutes from downtown.</p></div>
+      </div>
+      <div class="retro-card overflow-hidden cursor-pointer group sr">
+        <div class="relative overflow-hidden aspect-[4/3]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&q=80" alt="Encinitas" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:saturate(1.1) sepia(0.08)"><span class="absolute top-3 left-3 retro-badge bg-mustard text-brown">North County</span></div>
+        <div class="p-5"><h3 class="font-serif text-xl font-bold text-brown">Encinitas</h3><p class="text-brown-lighter text-xs mt-1">Median $1.8M</p><p class="text-brown-light text-sm mt-2 leading-relaxed">Surf culture and small-town charm.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Articles -->
+<section class="py-20 md:py-28 px-6 bg-sage/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 sr"><span class="retro-badge badge-terra mb-3 inline-flex">&#x1F4DD; Blog</span><h2 class="font-serif text-3xl md:text-4xl font-bold text-brown mt-2">What's New</h2></div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="retro-card overflow-hidden cursor-pointer group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:sepia(0.1)"><span class="absolute top-3 left-3 retro-badge bg-mustard text-brown">Real Estate</span></div><div class="p-5"><h3 class="font-serif text-lg font-bold text-brown mb-2 group-hover:text-terra transition-colors">SD Home Prices: What Buyers Need to Know in 2026</h3><p class="text-brown-lighter text-xs leading-relaxed mb-3">The market is shifting. Rising inventory and stable rates.</p><span class="text-brown-lighter text-[11px]">William &middot; Feb 12 &middot; 8 min</span></div></article>
+      <article class="retro-card overflow-hidden cursor-pointer group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:sepia(0.1)"><span class="absolute top-3 left-3 retro-badge bg-sage text-white">Neighborhoods</span></div><div class="p-5"><h3 class="font-serif text-lg font-bold text-brown mb-2 group-hover:text-terra transition-colors">Living in Encinitas: The Complete Guide</h3><p class="text-brown-lighter text-xs leading-relaxed mb-3">Surf culture, farmers markets, small-town charm.</p><span class="text-brown-lighter text-[11px]">William &middot; Feb 9 &middot; 10 min</span></div></article>
+      <article class="retro-card overflow-hidden cursor-pointer group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" style="filter:sepia(0.1)"><span class="absolute top-3 left-3 retro-badge bg-terra text-white">Things To Do</span></div><div class="p-5"><h3 class="font-serif text-lg font-bold text-brown mb-2 group-hover:text-terra transition-colors">Best Beaches for Families in SD County</h3><p class="text-brown-lighter text-xs leading-relaxed mb-3">Calm waters, lifeguards, clean facilities.</p><span class="text-brown-lighter text-[11px]">William &middot; Feb 7 &middot; 5 min</span></div></article>
+    </div>
+    <div class="text-center mt-8 sr"><a href="#articles" class="text-terra text-sm font-semibold">Read All Articles &rarr;</a></div>
+  </div>
+</section>
+
+<!-- YouTube -->
+<section class="py-20 md:py-28 px-6 sunset-grad text-white">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+    <div class="sr"><span class="inline-flex items-center gap-1 text-white/80 text-xs font-semibold mb-3">&#x1F3AC; On YouTube</span><h2 class="font-serif text-3xl md:text-4xl font-bold mb-5">Explore SD With Me</h2><p class="text-white/70 text-lg leading-relaxed mb-5">Every week — the streets, the food, the people. No scripts. Just real SD.</p><div class="flex gap-4 mb-6 text-white/50 text-sm"><span>15K+ subs</span><span>&middot;</span><span>200+ videos</span></div><a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-brown font-bold text-sm rounded-full hover:bg-warmcream transition-colors"><iconify-icon icon="mdi:youtube" width="18"></iconify-icon> Subscribe</a></div>
+    <div class="sr"><div class="relative rounded-3xl overflow-hidden aspect-video group cursor-pointer shadow-2xl border-4 border-white/20"><img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=700&q=80" alt="" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" style="filter:sepia(0.1) saturate(1.1)"><div class="absolute inset-0 flex items-center justify-center"><div class="w-20 h-20 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg"><iconify-icon icon="ph:play-fill" width="32" class="text-terra ml-1"></iconify-icon></div></div></div></div>
+  </div>
+</section>
+
+<!-- Search CTA -->
+<section class="py-20 md:py-28 px-6">
+  <div class="max-w-2xl mx-auto text-center sr">
+    <h2 class="font-serif text-3xl md:text-4xl font-bold text-brown mb-4">Ready to Find Your Home?</h2>
+    <p class="text-brown-light mb-8">Browse active MLS listings across every SD neighborhood.</p>
+    <div class="flex bg-white rounded-full overflow-hidden shadow-lg border-2 border-mustard/30 max-w-md mx-auto">
+      <input type="text" placeholder="Neighborhood, city, or zip..." class="flex-1 px-5 py-3.5 bg-transparent text-sm outline-none placeholder:text-brown-lighter">
+      <button class="px-6 py-3.5 bg-brown text-warmcream text-sm font-bold rounded-r-full hover:bg-terra transition-colors">Search</button>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-16 px-6 bg-mustard/15 border-y-2 border-mustard/20">
+  <div class="max-w-md mx-auto text-center sr">
+    <span class="retro-badge badge-mustard mb-3 inline-flex">&#x2709;&#xFE0F; Newsletter</span>
+    <h3 class="font-serif text-2xl font-bold text-brown mt-2 mb-2">The Weekly SD Edit</h3>
+    <p class="text-brown-lighter text-sm mb-5">Local tips, new listings, deep-dives — every Friday.</p>
+    <div class="flex bg-white rounded-full overflow-hidden shadow-md border-2 border-mustard/20">
+      <input type="email" placeholder="your@email.com" class="flex-1 px-5 py-3 bg-transparent text-sm outline-none placeholder:text-brown-lighter">
+      <button class="px-5 py-3 sunset-grad text-white text-sm font-bold rounded-r-full hover:opacity-90 transition-opacity">Subscribe</button>
+    </div>
+    <p class="text-brown-lighter text-[11px] mt-3">Join 2,000+ San Diegans.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 2: EXPLORE ═══════════════ -->
+<section id="explore" class="pt-24 pb-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 sr"><span class="retro-badge badge-sage mb-3 inline-flex">&#x1F30E; Neighborhoods</span><h2 class="font-serif text-3xl md:text-5xl font-bold text-brown mt-2">Explore San Diego</h2><p class="text-brown-lighter mt-3 max-w-md mx-auto">From coastal villages to urban hotspots.</p></div>
+    <div class="flex flex-wrap justify-center gap-2 mb-10 sr">
+      <button class="ef fp active px-4 py-2 text-xs font-semibold" data-f="all">All</button>
+      <button class="ef fp px-4 py-2 text-xs font-semibold" data-f="coastal">Coastal</button>
+      <button class="ef fp px-4 py-2 text-xs font-semibold" data-f="urban">Urban</button>
+      <button class="ef fp px-4 py-2 text-xs font-semibold" data-f="nc">North County</button>
+    </div>
+    <div id="eg" class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="ec retro-card p-5 sr" data-r="coastal"><span class="retro-badge badge-mustard mb-2">Coastal &middot; $2.4M+</span><h3 class="font-serif text-lg font-bold text-brown">La Jolla</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">World-class beaches and the Cove.</p><a href="#la-jolla" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="urban"><span class="retro-badge badge-sage mb-2">Urban &middot; $875K</span><h3 class="font-serif text-lg font-bold text-brown">North Park</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Craft beer and walkable streets.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="coastal"><span class="retro-badge badge-terra mb-2">Island &middot; $2.1M+</span><h3 class="font-serif text-lg font-bold text-brown">Coronado</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Island living, pristine beaches.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="nc"><span class="retro-badge badge-mustard mb-2">N. County &middot; $1.8M</span><h3 class="font-serif text-lg font-bold text-brown">Encinitas</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Surf culture and farmers markets.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="coastal"><span class="retro-badge badge-mustard mb-2">Coastal &middot; $1.1M</span><h3 class="font-serif text-lg font-bold text-brown">Pacific Beach</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Boardwalk living, beach bars.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="urban"><span class="retro-badge badge-sage mb-2">Urban &middot; $750K</span><h3 class="font-serif text-lg font-bold text-brown">Hillcrest</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Colorful and inclusive.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="coastal"><span class="retro-badge badge-terra mb-2">Coastal &middot; $3.2M+</span><h3 class="font-serif text-lg font-bold text-brown">Del Mar</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Horse racing and bluffs.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+      <div class="ec retro-card p-5 sr" data-r="urban"><span class="retro-badge badge-sage mb-2">Urban &middot; $825K</span><h3 class="font-serif text-lg font-bold text-brown">University Heights</h3><p class="text-brown-lighter text-xs mt-2 leading-relaxed">Quiet tree-lined streets.</p><a href="#" class="text-terra text-xs font-semibold mt-3 inline-block">&rarr; Explore</a></div>
+    </div>
+    <div class="mt-14 retro-card p-6 text-center sr"><iconify-icon icon="ph:map-trifold" width="28" class="text-mustard mb-2"></iconify-icon><p class="text-brown-light text-sm">Interactive neighborhood map</p></div>
+    <div class="mt-14 sunset-grad rounded-3xl p-12 text-center sr"><h3 class="font-serif text-3xl font-bold text-white mb-3">Not Sure Where to Start?</h3><p class="text-white/65 max-w-sm mx-auto mb-6">Budget, vibe, commute — I'll find the perfect spot.</p><a href="#about" class="px-7 py-3 bg-white text-brown font-bold rounded-full hover:bg-warmcream transition-colors inline-flex">Chat With William</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 3: SEARCH HOMES ═══════════════ -->
+<section id="search-homes" class="pt-24 pb-20 px-6 bg-terra/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 sr"><h2 class="font-serif text-3xl md:text-5xl font-bold text-brown mb-4">Find Your Home</h2><p class="text-brown-lighter mb-8">Every active MLS listing. Real time.</p><div class="max-w-3xl mx-auto retro-card p-5"><div class="grid grid-cols-2 md:grid-cols-6 gap-3"><input type="text" placeholder="Location" class="col-span-2 px-4 py-3 border-2 border-warmcream-dark rounded-2xl text-xs outline-none focus:border-mustard bg-white"><select class="px-3 py-3 border-2 border-warmcream-dark rounded-2xl text-xs text-brown-lighter bg-white appearance-none"><option>Min $</option></select><select class="px-3 py-3 border-2 border-warmcream-dark rounded-2xl text-xs text-brown-lighter bg-white appearance-none"><option>Max $</option></select><select class="px-3 py-3 border-2 border-warmcream-dark rounded-2xl text-xs text-brown-lighter bg-white appearance-none"><option>Beds</option></select><button class="px-4 py-3 sunset-grad text-white text-xs font-bold rounded-2xl hover:opacity-90 transition-opacity">Search</button></div></div></div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="retro-card overflow-hidden group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-5"><p class="font-serif text-xl font-bold text-brown">$1,250,000</p><p class="text-brown-lighter text-xs mt-1">2348 University Ave, North Park</p><p class="text-brown-lighter text-[11px] mt-2">3 bd &middot; 2 ba &middot; 1,680 sqft</p></div></div>
+      <div class="retro-card overflow-hidden group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-5"><p class="font-serif text-xl font-bold text-brown">$875,000</p><p class="text-brown-lighter text-xs mt-1">4521 Park Blvd, University Heights</p><p class="text-brown-lighter text-[11px] mt-2">2 bd &middot; 2 ba &middot; 1,120 sqft</p></div></div>
+      <div class="retro-card overflow-hidden group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-5"><p class="font-serif text-xl font-bold text-brown">$2,400,000</p><p class="text-brown-lighter text-xs mt-1">7824 Eads Ave, La Jolla</p><p class="text-brown-lighter text-[11px] mt-2">4 bd &middot; 3 ba &middot; 2,850 sqft</p></div></div>
+      <div class="retro-card overflow-hidden group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-5"><p class="font-serif text-xl font-bold text-brown">$625,000</p><p class="text-brown-lighter text-xs mt-1">3940 Gresham St #224, PB</p><p class="text-brown-lighter text-[11px] mt-2">1 bd &middot; 1 ba &middot; 720 sqft</p></div></div>
+      <div class="retro-card overflow-hidden group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-5"><p class="font-serif text-xl font-bold text-brown">$1,875,000</p><p class="text-brown-lighter text-xs mt-1">1610 Sunset Cliffs Blvd, OB</p><p class="text-brown-lighter text-[11px] mt-2">3 bd &middot; 2.5 ba &middot; 2,100 sqft</p></div></div>
+      <div class="retro-card overflow-hidden group sr"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-5"><p class="font-serif text-xl font-bold text-brown">$950,000</p><p class="text-brown-lighter text-xs mt-1">827 Fern Glen, Encinitas</p><p class="text-brown-lighter text-[11px] mt-2">3 bd &middot; 2.5 ba &middot; 1,450 sqft</p></div></div>
+    </div>
+    <div class="mt-14 retro-card p-10 text-center sr"><iconify-icon icon="ph:bell-ringing" width="28" class="text-mustard mb-3"></iconify-icon><h3 class="font-serif text-2xl font-bold text-brown mb-2">Never Miss a Listing</h3><p class="text-brown-lighter text-sm max-w-md mx-auto mb-5">Save homes and get instant alerts.</p><div class="flex flex-wrap gap-3 justify-center"><a href="#" class="px-6 py-2.5 bg-brown text-warmcream text-sm font-bold rounded-full hover:bg-terra transition-colors">Create Account</a><a href="#" class="px-6 py-2.5 border-2 border-terra text-terra text-sm font-bold rounded-full hover:bg-terra hover:text-white transition-colors">How it works</a></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 4: THINGS TO DO ═══════════════ -->
+<section id="things-to-do" class="pt-24 pb-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 sr"><span class="retro-badge badge-mustard mb-3 inline-flex">&#x1F3D6;&#xFE0F; Local Guides</span><h2 class="font-serif text-3xl md:text-5xl font-bold text-brown mt-2">Things To Do</h2><p class="text-brown-lighter mt-3 max-w-md mx-auto">Beaches, breweries, hikes, restaurants, hidden gems.</p></div>
+    <div class="flex flex-wrap justify-center gap-2 mb-10 sr">
+      <button class="tf fp active px-4 py-2 text-xs font-semibold" data-c="all">All</button><button class="tf fp px-4 py-2 text-xs font-semibold" data-c="food">Food</button><button class="tf fp px-4 py-2 text-xs font-semibold" data-c="beaches">Beaches</button><button class="tf fp px-4 py-2 text-xs font-semibold" data-c="breweries">Breweries</button><button class="tf fp px-4 py-2 text-xs font-semibold" data-c="hiking">Hiking</button><button class="tf fp px-4 py-2 text-xs font-semibold" data-c="coffee">Coffee</button><button class="tf fp px-4 py-2 text-xs font-semibold" data-c="events">Events</button>
+    </div>
+    <div id="tg" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <article class="ti retro-card p-5 sr" data-c="food"><span class="text-2xl">&#x1F32E;</span><span class="retro-badge badge-mustard mt-2 mb-1">Food &amp; Drink</span><h3 class="font-serif text-lg font-bold text-brown mb-2">The 10 Best Taco Shops</h3><p class="text-brown-lighter text-xs leading-relaxed mb-2">Lucha Libre to Tacos El Gordo.</p><span class="text-brown-lighter text-[11px]">Feb 10 &middot; 5 min</span></article>
+      <article class="ti retro-card p-5 sr" data-c="beaches"><span class="text-2xl">&#x1F3D6;&#xFE0F;</span><span class="retro-badge badge-terra mt-2 mb-1">Beaches</span><h3 class="font-serif text-lg font-bold text-brown mb-2">5 Secret Beaches</h3><p class="text-brown-lighter text-xs leading-relaxed mb-2">Hidden gems, empty sand.</p><span class="text-brown-lighter text-[11px]">Feb 8 &middot; 4 min</span></article>
+      <article class="ti retro-card p-5 sr" data-c="breweries"><span class="text-2xl">&#x1F37A;</span><span class="retro-badge badge-sage mt-2 mb-1">Breweries</span><h3 class="font-serif text-lg font-bold text-brown mb-2">North Park Brewery Crawl</h3><p class="text-brown-lighter text-xs leading-relaxed mb-2">6 breweries, one afternoon.</p><span class="text-brown-lighter text-[11px]">Feb 5 &middot; 6 min</span></article>
+      <article class="ti retro-card p-5 sr" data-c="hiking"><span class="text-2xl">&#x1F97E;</span><span class="retro-badge badge-mustard mt-2 mb-1">Hiking</span><h3 class="font-serif text-lg font-bold text-brown mb-2">Torrey Pines to Potato Chip Rock</h3><p class="text-brown-lighter text-xs leading-relaxed mb-2">Coastal bluffs to peaks.</p><span class="text-brown-lighter text-[11px]">Feb 3 &middot; 7 min</span></article>
+      <article class="ti retro-card p-5 sr" data-c="coffee"><span class="text-2xl">&#x2615;</span><span class="retro-badge badge-terra mt-2 mb-1">Coffee</span><h3 class="font-serif text-lg font-bold text-brown mb-2">Best Cafes with WiFi</h3><p class="text-brown-lighter text-xs leading-relaxed mb-2">Great coffee, solid WiFi.</p><span class="text-brown-lighter text-[11px]">Jan 28 &middot; 5 min</span></article>
+      <article class="ti retro-card p-5 sr" data-c="events"><span class="text-2xl">&#x1F3B6;</span><span class="retro-badge badge-sage mt-2 mb-1">Events</span><h3 class="font-serif text-lg font-bold text-brown mb-2">SD Events This Month</h3><p class="text-brown-lighter text-xs leading-relaxed mb-2">Concerts, festivals, art walks.</p><span class="text-brown-lighter text-[11px]">Updated monthly</span></article>
+    </div>
+    <div class="mt-14 sr"><h3 class="font-serif text-2xl font-bold text-brown text-center mb-6">Latest Videos</h3><div class="grid md:grid-cols-3 gap-4"><div class="relative rounded-3xl overflow-hidden aspect-video group cursor-pointer retro-card border-2 border-warmcream-dark"><img src="https://images.unsplash.com/photo-1538097304804-2a1b932466a9?w=400&q=80" alt="" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" style="filter:sepia(0.08)"><div class="absolute inset-0 flex items-center justify-center"><div class="w-14 h-14 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg"><iconify-icon icon="ph:play-fill" width="22" class="text-terra ml-0.5"></iconify-icon></div></div></div><div class="relative rounded-3xl overflow-hidden aspect-video group cursor-pointer retro-card border-2 border-warmcream-dark"><img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=400&q=80" alt="" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" style="filter:sepia(0.08)"><div class="absolute inset-0 flex items-center justify-center"><div class="w-14 h-14 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg"><iconify-icon icon="ph:play-fill" width="22" class="text-terra ml-0.5"></iconify-icon></div></div></div><div class="relative rounded-3xl overflow-hidden aspect-video group cursor-pointer retro-card border-2 border-warmcream-dark"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" alt="" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" style="filter:sepia(0.08)"><div class="absolute inset-0 flex items-center justify-center"><div class="w-14 h-14 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg"><iconify-icon icon="ph:play-fill" width="22" class="text-terra ml-0.5"></iconify-icon></div></div></div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 5: ARTICLES ═══════════════ -->
+<section id="articles" class="pt-24 pb-20 px-6 bg-sage/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 sr"><span class="retro-badge badge-terra mb-3 inline-flex">&#x1F4DD; Blog</span><h2 class="font-serif text-3xl md:text-5xl font-bold text-brown mt-2">Articles &amp; Insights</h2><p class="text-brown-lighter mt-3 max-w-md mx-auto">SD real estate, neighborhoods, local life.</p></div>
+    <div class="flex flex-wrap justify-center gap-4 mb-10 sr">
+      <button class="at tb active pb-1 text-xs font-bold" data-t="all">All</button><button class="at tb pb-1 text-xs font-bold text-brown-lighter" data-t="re">Real Estate</button><button class="at tb pb-1 text-xs font-bold text-brown-lighter" data-t="nb">Neighborhoods</button><button class="at tb pb-1 text-xs font-bold text-brown-lighter" data-t="td">Things To Do</button><button class="at tb pb-1 text-xs font-bold text-brown-lighter" data-t="nw">SD News</button>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 space-y-0">
+        <article class="ai border-t-2 border-warmcream-dark py-6 group cursor-pointer sr" data-t="re"><span class="retro-badge badge-mustard mb-1">Real Estate</span><h3 class="font-serif text-lg font-bold text-brown group-hover:text-terra transition-colors">SD Home Prices: What Buyers Need to Know in 2026</h3><p class="text-brown-lighter text-xs mt-1 leading-relaxed">Rising inventory and stable rates.</p><span class="text-brown-lighter text-[11px] mt-1 inline-block">William &middot; Feb 12 &middot; 8 min</span></article>
+        <article class="ai border-t-2 border-warmcream-dark py-6 group cursor-pointer sr" data-t="nb"><span class="retro-badge badge-sage mb-1">Neighborhoods</span><h3 class="font-serif text-lg font-bold text-brown group-hover:text-terra transition-colors">Living in Encinitas: The Complete Guide</h3><p class="text-brown-lighter text-xs mt-1 leading-relaxed">Surf culture and small-town charm.</p><span class="text-brown-lighter text-[11px] mt-1 inline-block">William &middot; Feb 9 &middot; 10 min</span></article>
+        <article class="ai border-t-2 border-warmcream-dark py-6 group cursor-pointer sr" data-t="td"><span class="retro-badge badge-terra mb-1">Things To Do</span><h3 class="font-serif text-lg font-bold text-brown group-hover:text-terra transition-colors">Best Beaches for Families</h3><p class="text-brown-lighter text-xs mt-1 leading-relaxed">Calm waters, clean facilities.</p><span class="text-brown-lighter text-[11px] mt-1 inline-block">William &middot; Feb 7 &middot; 5 min</span></article>
+        <article class="ai border-t-2 border-warmcream-dark py-6 group cursor-pointer sr" data-t="re"><span class="retro-badge badge-mustard mb-1">Real Estate</span><h3 class="font-serif text-lg font-bold text-brown group-hover:text-terra transition-colors">Buy or Rent in SD?</h3><p class="text-brown-lighter text-xs mt-1 leading-relaxed">We ran the numbers.</p><span class="text-brown-lighter text-[11px] mt-1 inline-block">William &middot; Feb 4 &middot; 7 min</span></article>
+        <article class="ai border-t-2 border-warmcream-dark py-6 group cursor-pointer sr" data-t="nb"><span class="retro-badge badge-sage mb-1">Neighborhoods</span><h3 class="font-serif text-lg font-bold text-brown group-hover:text-terra transition-colors">North Park vs. South Park</h3><p class="text-brown-lighter text-xs mt-1 leading-relaxed">Worlds apart in vibe.</p><span class="text-brown-lighter text-[11px] mt-1 inline-block">William &middot; Feb 1 &middot; 6 min</span></article>
+        <article class="ai border-t-2 border-b-2 border-warmcream-dark py-6 group cursor-pointer sr" data-t="nw"><span class="retro-badge badge-terra mb-1">SD News</span><h3 class="font-serif text-lg font-bold text-brown group-hover:text-terra transition-colors">Trolley Extension: East County</h3><p class="text-brown-lighter text-xs mt-1 leading-relaxed">Santee more accessible.</p><span class="text-brown-lighter text-[11px] mt-1 inline-block">William &middot; Jan 29 &middot; 4 min</span></article>
+      </div>
+      <div class="space-y-4">
+        <div class="retro-card p-5 sr"><h4 class="font-serif text-base font-bold text-brown mb-3">Popular Topics</h4><div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-mustard/15 rounded-full text-[11px] text-brown-light font-medium hover:bg-mustard hover:text-brown transition-colors cursor-pointer">La Jolla</span><span class="px-3 py-1 bg-sage/15 rounded-full text-[11px] text-brown-light font-medium hover:bg-sage hover:text-white transition-colors cursor-pointer">North Park</span><span class="px-3 py-1 bg-terra/15 rounded-full text-[11px] text-brown-light font-medium hover:bg-terra hover:text-white transition-colors cursor-pointer">First-Time Buyer</span><span class="px-3 py-1 bg-mustard/15 rounded-full text-[11px] text-brown-light font-medium hover:bg-mustard hover:text-brown transition-colors cursor-pointer">Market Trends</span><span class="px-3 py-1 bg-sage/15 rounded-full text-[11px] text-brown-light font-medium hover:bg-sage hover:text-white transition-colors cursor-pointer">Coastal</span></div></div>
+        <div class="sunset-grad rounded-3xl p-5 sr"><h4 class="font-serif text-base font-bold text-white mb-1">Friday newsletter.</h4><p class="text-white/60 text-xs mb-3">New articles weekly.</p><input type="email" placeholder="your@email.com" class="w-full px-4 py-2.5 rounded-full bg-white/20 text-white text-xs border border-white/20 outline-none placeholder:text-white/40 mb-3 focus:border-white transition-colors"><button class="w-full py-2.5 bg-white text-brown text-xs font-bold rounded-full hover:bg-warmcream transition-colors">Subscribe</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 6: ABOUT ═══════════════ -->
+<section id="about" class="pt-24 pb-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-14 items-center mb-20">
+      <div class="sr"><div class="rounded-3xl overflow-hidden shadow-xl aspect-[3/4] border-4 border-mustard/30"><img src="../william-routt-profile.png" alt="William" class="w-full h-full object-cover" style="filter:sepia(0.08) saturate(1.1)"></div></div>
+      <div class="sr"><span class="retro-badge badge-mustard mb-4 inline-flex">&#x1F44B; About</span><h2 class="font-serif text-3xl md:text-4xl font-bold text-brown mt-2 mb-5">Hi, I'm William</h2><p class="text-brown-light text-lg leading-relaxed mb-4">12 years as a San Diego broker. Hundreds of families. Before I ever sold a home, I fell in love with this city.</p><p class="text-brown-lighter leading-relaxed">Hello San Diego — a media company helping people discover SD the way I did.</p></div>
+    </div>
+    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto mb-20 sr">
+      <div class="text-center retro-card p-5"><p class="font-serif text-3xl font-bold text-terra"><span class="sn" data-t="500">0</span>+</p><p class="text-brown-lighter text-xs mt-1">Homes Sold</p></div>
+      <div class="text-center retro-card p-5"><p class="font-serif text-3xl font-bold text-mustard-dark"><span class="sn" data-t="12">0</span></p><p class="text-brown-lighter text-xs mt-1">Years in SD</p></div>
+      <div class="text-center retro-card p-5"><p class="font-serif text-3xl font-bold text-sage-dark">$<span class="sn" data-t="200">0</span>M+</p><p class="text-brown-lighter text-xs mt-1">Volume</p></div>
+    </div>
+    <div class="mb-20"><h3 class="font-serif text-2xl font-bold text-brown text-center mb-10 sr">Why Work With Me</h3><div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4"><div class="retro-card p-5 sr"><iconify-icon icon="ph:video-camera" width="22" class="text-terra mb-2"></iconify-icon><h4 class="font-serif text-base font-bold text-brown mb-1">Video-First</h4><p class="text-brown-lighter text-xs leading-relaxed">Real walkthroughs, honest commentary.</p></div><div class="retro-card p-5 sr"><iconify-icon icon="ph:map-pin" width="22" class="text-mustard-dark mb-2"></iconify-icon><h4 class="font-serif text-base font-bold text-brown mb-1">Hyperlocal</h4><p class="text-brown-lighter text-xs leading-relaxed">Best cortados and sunset streets.</p></div><div class="retro-card p-5 sr"><iconify-icon icon="ph:handshake" width="22" class="text-sage mb-2"></iconify-icon><h4 class="font-serif text-base font-bold text-brown mb-1">No Pressure</h4><p class="text-brown-lighter text-xs leading-relaxed">Educate and guide, never push.</p></div><div class="retro-card p-5 sr"><iconify-icon icon="ph:lightning" width="22" class="text-terra mb-2"></iconify-icon><h4 class="font-serif text-base font-bold text-brown mb-1">Responsive</h4><p class="text-brown-lighter text-xs leading-relaxed">Within an hour. Always.</p></div></div></div>
+    <div class="sunset-grad rounded-3xl p-12 text-center mb-20 sr"><h3 class="font-serif text-2xl font-bold text-white mb-2">Follow on YouTube</h3><p class="text-white/60 mb-6 max-w-sm mx-auto">New tours and guides every week.</p><a href="#" class="inline-flex items-center gap-2 px-7 py-3 bg-white text-brown font-bold rounded-full hover:bg-warmcream transition-colors"><iconify-icon icon="mdi:youtube" width="18"></iconify-icon> Subscribe</a></div>
+    <div class="text-center sr"><h3 class="font-serif text-3xl font-bold text-brown mb-3">Let's Talk</h3><p class="text-brown-lighter max-w-sm mx-auto mb-6">Buying, selling, exploring.</p><div class="flex flex-wrap gap-3 justify-center"><a href="#" class="px-7 py-3 sunset-grad text-white font-bold rounded-full hover:opacity-90 transition-opacity">Schedule a Call</a><a href="#" class="px-7 py-3 border-2 border-brown text-brown font-bold rounded-full hover:bg-brown hover:text-warmcream transition-colors">Send a Message</a></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAGE 7: LA JOLLA ═══════════════ -->
+<section id="la-jolla" class="pt-24 pb-20 px-6 bg-terra/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="relative rounded-3xl overflow-hidden aspect-[21/9] mb-12 shadow-xl border-4 border-mustard/20 sr"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80" alt="La Jolla" class="absolute inset-0 w-full h-full object-cover" style="filter:sepia(0.1) saturate(1.1)"><div class="absolute inset-0 bg-gradient-to-t from-brown/50 to-transparent"></div><div class="absolute bottom-6 left-6 md:bottom-8 md:left-10"><div class="flex gap-2 mb-2"><span class="retro-badge bg-mustard text-brown">Coastal</span><span class="retro-badge bg-sage text-white">North SD</span></div><h1 class="font-serif text-4xl md:text-5xl font-bold text-white">La Jolla</h1><p class="text-white/70 text-sm mt-1">Coastal luxury at its finest</p></div></div>
+    <div class="grid lg:grid-cols-3 gap-10 mb-14">
+      <div class="lg:col-span-2 sr"><h2 class="font-serif text-2xl font-bold text-brown mb-6">Living in La Jolla</h2><div class="space-y-5 text-brown-light text-sm leading-relaxed"><div><h3 class="font-serif text-base font-bold text-brown mb-2">What It's Like</h3><p>Upscale but not uptight. Nobel Prize winners and surfers share coffee.</p></div><div><h3 class="font-serif text-base font-bold text-brown mb-2">Restaurants</h3><p>George's at the Cove, El Pescador, The Taco Stand, Herringbone.</p></div><div><h3 class="font-serif text-base font-bold text-brown mb-2">Things To Do</h3><p>Kayaking, Torrey Pines, tide pools, Prospect Street, Windansea sunset.</p></div><div><h3 class="font-serif text-base font-bold text-brown mb-2">Schools</h3><p>La Jolla Elementary (9/10), Muirlands, La Jolla High, Bishop's, UCSD.</p></div><div><h3 class="font-serif text-base font-bold text-brown mb-2">Commute</h3><p>20 min downtown, 15 min UTC tech corridor, car recommended.</p></div><div><h3 class="font-serif text-base font-bold text-brown mb-2">Pros &amp; Cons</h3><p>PRO: Beauty, schools, dining. CON: $2.4M+, summer traffic.</p></div></div></div>
+      <div class="sr"><div class="retro-card p-5 sticky top-24"><h4 class="font-serif text-base font-bold text-brown mb-4">Quick Stats</h4><div class="space-y-3 text-sm"><div class="flex justify-between border-b-2 border-warmcream-dark pb-2"><span class="text-brown-lighter">Median</span><span class="font-bold text-brown">$2.4M</span></div><div class="flex justify-between border-b-2 border-warmcream-dark pb-2"><span class="text-brown-lighter">Days on Market</span><span class="font-bold text-brown">42</span></div><div class="flex justify-between border-b-2 border-warmcream-dark pb-2"><span class="text-brown-lighter">Active Listings</span><span class="font-bold text-brown">78</span></div><div class="flex justify-between border-b-2 border-warmcream-dark pb-2"><span class="text-brown-lighter">Walk Score</span><span class="font-bold text-brown">72</span></div><div class="flex justify-between"><span class="text-brown-lighter">Population</span><span class="font-bold text-brown">~42K</span></div></div><div class="mt-5 pt-5 border-t-2 border-warmcream-dark"><a href="#about" class="block w-full py-2.5 sunset-grad text-white text-center text-xs font-bold rounded-full hover:opacity-90 transition-opacity">Contact William</a></div></div></div>
+    </div>
+    <div class="mb-14 sr"><div class="relative rounded-3xl overflow-hidden aspect-video max-w-3xl mx-auto group cursor-pointer shadow-lg border-4 border-mustard/20"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity" style="filter:sepia(0.1)"><div class="absolute inset-0 flex flex-col items-center justify-center"><div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-lg"><iconify-icon icon="ph:play-fill" width="26" class="text-terra ml-0.5"></iconify-icon></div><p class="text-white font-serif text-lg font-bold">La Jolla: Full Tour</p></div></div></div>
+    <div class="mb-14 sr"><h3 class="font-serif text-2xl font-bold text-brown mb-2">La Jolla Homes</h3><p class="text-brown-lighter text-sm mb-5">78 active listings</p><div class="grid md:grid-cols-3 gap-4"><div class="retro-card overflow-hidden group"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-4"><p class="font-serif text-lg font-bold text-brown">$2,400,000</p><p class="text-brown-lighter text-xs">7824 Eads Ave</p><p class="text-brown-lighter text-[11px] mt-1">4 bd &middot; 3 ba &middot; 2,850 sqft</p></div></div><div class="retro-card overflow-hidden group"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-4"><p class="font-serif text-lg font-bold text-brown">$3,150,000</p><p class="text-brown-lighter text-xs">1248 Prospect St</p><p class="text-brown-lighter text-[11px] mt-1">5 bd &middot; 4 ba &middot; 3,420 sqft</p></div></div><div class="retro-card overflow-hidden group"><div class="relative overflow-hidden aspect-[16/10]" style="border-radius:22px 22px 0 0"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"><span class="absolute top-3 left-3 retro-badge bg-emerald-500 text-white">Active</span></div><div class="p-4"><p class="font-serif text-lg font-bold text-brown">$1,895,000</p><p class="text-brown-lighter text-xs">5530 La Jolla Blvd</p><p class="text-brown-lighter text-[11px] mt-1">3 bd &middot; 2 ba &middot; 1,980 sqft</p></div></div></div><div class="mt-5"><a href="#search-homes" class="text-terra text-sm font-bold">All La Jolla Listings &rarr;</a></div></div>
+    <div class="mb-14 sr"><h3 class="font-serif text-xl font-bold text-brown mb-4">Explore Nearby</h3><div class="grid grid-cols-3 gap-3"><a href="#" class="retro-card rounded-3xl overflow-hidden aspect-[16/9] relative group"><img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&q=80" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style="filter:sepia(0.08)"><div class="absolute inset-0 bg-brown/25"></div><h4 class="absolute bottom-3 left-3 font-serif text-lg font-bold text-white">Pacific Beach</h4></a><a href="#" class="retro-card rounded-3xl overflow-hidden aspect-[16/9] relative group"><img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=400&q=80" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style="filter:sepia(0.08)"><div class="absolute inset-0 bg-brown/25"></div><h4 class="absolute bottom-3 left-3 font-serif text-lg font-bold text-white">Del Mar</h4></a><a href="#" class="retro-card rounded-3xl overflow-hidden aspect-[16/9] relative group"><img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80" alt="" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style="filter:sepia(0.08)"><div class="absolute inset-0 bg-brown/25"></div><h4 class="absolute bottom-3 left-3 font-serif text-lg font-bold text-white">Encinitas</h4></a></div></div>
+    <div class="sr"><h3 class="font-serif text-xl font-bold text-brown mb-4">Related Articles</h3><div class="grid md:grid-cols-2 gap-3"><article class="retro-card p-5 group cursor-pointer"><span class="retro-badge badge-terra mb-1">Things To Do</span><h4 class="font-serif text-base font-bold text-brown group-hover:text-terra transition-colors">Best Beaches in La Jolla</h4><span class="text-brown-lighter text-[11px]">Feb 10, 2026</span></article><article class="retro-card p-5 group cursor-pointer"><span class="retro-badge badge-mustard mb-1">Food &amp; Drink</span><h4 class="font-serif text-base font-bold text-brown group-hover:text-terra transition-colors">Where to Eat in La Jolla: 12 Spots</h4><span class="text-brown-lighter text-[11px]">Feb 5, 2026</span></article></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-brown pt-14 pb-8 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+      <div><img src="../hello-sd-logo.png" alt="Hello SD" class="h-12 w-auto brightness-0 invert opacity-75 mb-3"><p class="text-warmcream/40 text-xs leading-relaxed mb-4">Your guide to life in San Diego.</p><div class="flex gap-3"><a href="#" class="text-warmcream/30 hover:text-mustard transition-colors"><iconify-icon icon="mdi:youtube" width="18"></iconify-icon></a><a href="#" class="text-warmcream/30 hover:text-mustard transition-colors"><iconify-icon icon="mdi:instagram" width="18"></iconify-icon></a><a href="#" class="text-warmcream/30 hover:text-mustard transition-colors"><iconify-icon icon="ic:baseline-tiktok" width="18"></iconify-icon></a><a href="#" class="text-warmcream/30 hover:text-mustard transition-colors"><iconify-icon icon="mdi:linkedin" width="18"></iconify-icon></a></div></div>
+      <div><h4 class="text-mustard text-[10px] tracking-[0.2em] uppercase font-semibold mb-3">Explore</h4><ul class="space-y-2"><li><a href="#la-jolla" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">La Jolla</a></li><li><a href="#" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">North Park</a></li><li><a href="#" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Coronado</a></li><li><a href="#" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Encinitas</a></li><li><a href="#explore" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">All</a></li></ul></div>
+      <div><h4 class="text-mustard text-[10px] tracking-[0.2em] uppercase font-semibold mb-3">Resources</h4><ul class="space-y-2"><li><a href="#search-homes" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Search Homes</a></li><li><a href="#things-to-do" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Things To Do</a></li><li><a href="#articles" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Articles</a></li><li><a href="#about" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">About</a></li></ul></div>
+      <div><h4 class="text-mustard text-[10px] tracking-[0.2em] uppercase font-semibold mb-3">Legal</h4><ul class="space-y-2"><li><a href="#" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Privacy</a></li><li><a href="#" class="text-warmcream/40 text-xs hover:text-warmcream transition-colors">Terms</a></li><li><span class="text-warmcream/20 text-xs">DRE #01234567</span></li></ul></div>
+    </div>
+    <div class="border-t border-warmcream/10 pt-6"><p class="text-warmcream/20 text-[11px] text-center">&copy; 2026 Hello San Diego. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<!-- JS -->
+<script>
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),orientation:'vertical',smoothWheel:true});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>{lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.utils.toArray('.sr').forEach((el,i)=>{gsap.to(el,{opacity:1,y:0,duration:0.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},delay:(i%4)*0.05})});
+
+document.querySelectorAll('.sn').forEach(n=>{const t=parseInt(n.dataset.t);ScrollTrigger.create({trigger:n,start:'top 80%',once:true,onEnter:()=>gsap.to(n,{innerText:t,duration:1.5,ease:'power2.out',snap:{innerText:1},onUpdate(){n.textContent=Math.round(parseFloat(n.textContent))}})})});
+
+let ly=0;const nv=document.getElementById('nav');lenis.on('scroll',({scroll})=>{nv.style.transform=scroll>ly&&scroll>300?'translateY(-100%)':'translateY(0)';ly=scroll});
+
+const md=document.getElementById('md');document.getElementById('mb').addEventListener('click',()=>md.classList.add('open'));document.getElementById('mx').addEventListener('click',()=>md.classList.remove('open'));document.querySelectorAll('.ml').forEach(l=>l.addEventListener('click',()=>md.classList.remove('open')));
+
+document.querySelectorAll('.ef').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.ef').forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.f;document.querySelectorAll('.ec').forEach(c=>{if(f==='all'||c.dataset.r===f){c.style.display='';gsap.fromTo(c,{opacity:0,y:12},{opacity:1,y:0,duration:0.3})}else c.style.display='none'})})});
+
+document.querySelectorAll('.tf').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tf').forEach(x=>x.classList.remove('active'));b.classList.add('active');const c=b.dataset.c;document.querySelectorAll('.ti').forEach(i=>{if(c==='all'||i.dataset.c===c){i.style.display='';gsap.fromTo(i,{opacity:0,y:12},{opacity:1,y:0,duration:0.3})}else i.style.display='none'})})});
+
+document.querySelectorAll('.at').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.at').forEach(x=>{x.classList.remove('active');x.classList.add('text-brown-lighter')});b.classList.add('active');b.classList.remove('text-brown-lighter');const t=b.dataset.t;document.querySelectorAll('.ai').forEach(i=>{if(t==='all'||i.dataset.t===t){i.style.display='';gsap.fromTo(i,{opacity:0},{opacity:1,duration:0.25})}else i.style.display='none'})})});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)lenis.scrollTo(t,{offset:-70})})});
+</script>
+</body>
+</html>

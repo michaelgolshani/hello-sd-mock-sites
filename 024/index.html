@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello San Diego — Your Guide to Life in San Diego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{sand:'#faf5ee',peach:'#ffecd2',blush:'#ffe0e6',sky:'#daf0ff',mint:'#d4f5e9',lavender:'#ece4ff',navy:'#2C3E50',navyDeep:'#1a2a3a',gold:'#D4A76A',goldLight:'#E8C99B',ocean:'#1a7a9a',sunset:'#E87461',ink:'#1c1917',mute:'#78716c'},fontFamily:{display:['Spectral','Georgia','serif'],body:['Manrope','system-ui','sans-serif']},borderRadius:{blob:'40% 60% 70% 30% / 40% 50% 60% 50%',blob2:'60% 40% 30% 70% / 50% 60% 40% 50%',organic:'30px',pill:'9999px'}}}}
+</script>
+<style>
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+::selection{background:#D4A76A;color:#fff}
+body{font-family:'Manrope',sans-serif;background:#faf5ee;color:#1c1917;overflow-x:hidden}
+
+/* NO straight lines. Everything curved. */
+.org-card{border-radius:30px;overflow:hidden;transition:all .4s ease}
+.org-card:hover{transform:translateY(-6px)}
+
+.org-pill{border-radius:9999px;padding:10px 24px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s;border:2px solid transparent}
+.org-pill-light{background:white;color:#78716c;border-color:rgba(28,25,23,.08)}
+.org-pill-light:hover{border-color:#D4A76A;color:#D4A76A}
+.org-pill-light.on{background:#2C3E50;color:white;border-color:#2C3E50}
+
+/* Wave section dividers */
+.wave-top{position:relative}.wave-top::before{content:'';position:absolute;top:-60px;left:0;right:0;height:60px;background:inherit;clip-path:ellipse(55% 100% at 50% 100%)}
+.wave-bottom{position:relative}.wave-bottom::after{content:'';position:absolute;bottom:-60px;left:0;right:0;height:60px;background:inherit;clip-path:ellipse(55% 100% at 50% 0%);z-index:2}
+
+/* Floating blobs */
+@keyframes blob-morph{0%,100%{border-radius:40% 60% 70% 30%/40% 50% 60% 50%}25%{border-radius:70% 30% 50% 50%/30% 60% 40% 70%}50%{border-radius:50% 50% 30% 70%/60% 40% 50% 50%}75%{border-radius:30% 70% 60% 40%/50% 50% 70% 30%}}
+.blob{position:absolute;animation:blob-morph 15s ease-in-out infinite;will-change:border-radius;pointer-events:none}
+@keyframes float-slow{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+.float-slow{animation:float-slow 8s ease-in-out infinite}
+.float-slow-d{animation:float-slow 8s ease-in-out 2s infinite}
+
+/* Curved clip sections */
+.curved-section{clip-path:ellipse(80% 100% at 50% 100%);padding-top:80px}
+@media(min-width:768px){.curved-section{clip-path:ellipse(70% 100% at 50% 100%)}}
+
+/* Nav pill — soft floating */
+#navPill{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;background:rgba(250,245,238,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:9999px;padding:10px 12px;display:flex;align-items:center;gap:8px;border:1px solid rgba(28,25,23,.06);box-shadow:0 4px 24px rgba(28,25,23,.06);transition:all .4s ease}
+#navPill.scrolled{background:rgba(250,245,238,.95);box-shadow:0 8px 32px rgba(28,25,23,.1)}
+
+.nav-link{font-size:12px;font-weight:600;color:#78716c;padding:8px 16px;border-radius:9999px;transition:all .3s;white-space:nowrap}
+.nav-link:hover{color:#D4A76A}
+
+.fade-up{opacity:0;transform:translateY(40px)}
+
+/* Magnetic button */
+.magnetic{transition:transform .3s ease;cursor:pointer}
+.magnetic:hover{transform:scale(1.05)}
+.magnetic:active{transform:scale(0.97)}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAV — Floating pill (rounded everything)
+     ============================================ -->
+<nav id="navPill">
+  <a href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">
+    <img src="../hello-sd-logo.png" alt="Hello SD" class="h-8 w-auto">
+  </a>
+  <div class="hidden md:flex items-center gap-1">
+    <a href="#neighborhoods" class="nav-link">Explore</a>
+    <a href="#listings" class="nav-link">Homes</a>
+    <a href="#things" class="nav-link">Things To Do</a>
+    <a href="#articles" class="nav-link">Articles</a>
+    <a href="#about" class="nav-link">About</a>
+  </div>
+  <a href="#contact" class="bg-[#2C3E50] text-white text-[11px] font-bold px-5 py-2.5 rounded-full hover:bg-[#D4A76A] transition hidden sm:block">Get In Touch</a>
+  <button id="mobBtn" class="md:hidden text-[#1c1917] ml-2"><iconify-icon icon="solar:hamburger-menu-linear" width="22"></iconify-icon></button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobMenu" class="fixed inset-0 z-[200] bg-[#faf5ee] flex-col justify-center items-center hidden" style="display:none">
+  <button id="mobClose" class="absolute top-6 right-6 text-[#1c1917]"><iconify-icon icon="solar:close-circle-linear" width="28"></iconify-icon></button>
+  <div class="space-y-6 text-center">
+    <a href="#neighborhoods" class="mob-link block font-display text-4xl text-[#1c1917] hover:text-[#D4A76A] transition">Explore SD</a>
+    <a href="#listings" class="mob-link block font-display text-4xl text-[#1c1917] hover:text-[#D4A76A] transition">Search Homes</a>
+    <a href="#things" class="mob-link block font-display text-4xl text-[#1c1917] hover:text-[#D4A76A] transition">Things To Do</a>
+    <a href="#articles" class="mob-link block font-display text-4xl text-[#1c1917] hover:text-[#D4A76A] transition">Articles</a>
+    <a href="#about" class="mob-link block font-display text-4xl text-[#1c1917] hover:text-[#D4A76A] transition">About</a>
+    <a href="#contact" class="mob-link inline-block bg-[#2C3E50] text-white px-8 py-3 rounded-full mt-6 font-bold text-sm">Get In Touch</a>
+  </div>
+</div>
+
+
+<!-- ============================================
+     HERO — Organic: curved shapes, blobs, soft
+     ============================================ -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-32 px-6">
+  <!-- Floating background blobs -->
+  <div class="blob bg-[#ece4ff]/40 w-[500px] h-[500px] top-[-10%] right-[-5%] float-slow" style="filter:blur(80px)"></div>
+  <div class="blob bg-[#daf0ff]/50 w-[400px] h-[400px] bottom-[5%] left-[-5%] float-slow-d" style="filter:blur(60px)"></div>
+  <div class="blob bg-[#ffecd2]/60 w-[300px] h-[300px] top-[30%] left-[20%] float-slow" style="animation-delay:-5s;filter:blur(70px)"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <div class="inline-flex items-center gap-3 bg-white/80 backdrop-blur-xl px-5 py-2.5 rounded-full border border-[#1c1917]/6 mb-10 shadow-sm">
+      <div class="w-2 h-2 rounded-full bg-[#D4A76A]" style="animation:float-slow 2s ease-in-out infinite"></div>
+      <span class="text-[11px] font-bold tracking-[0.15em] uppercase text-[#78716c]">San Diego's Local Source</span>
+    </div>
+
+    <h1 class="font-display text-[52px] md:text-[80px] lg:text-[100px] font-300 text-[#1c1917] leading-[1.0] tracking-tight mb-8" style="font-weight:300">
+      Your Guide to Life<br><em class="text-[#D4A76A] italic">in San Diego</em>
+    </h1>
+
+    <p class="text-lg text-[#78716c] font-light max-w-xl mx-auto leading-relaxed mb-12">Neighborhoods, homes, local eats, hidden beaches, and everything in between — curated by someone who actually lives here.</p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#listings" class="magnetic bg-[#2C3E50] text-white px-8 py-4 rounded-full font-bold text-sm inline-flex items-center gap-3 shadow-[0_8px_24px_rgba(44,62,80,0.2)]">
+        Search Homes <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon>
+      </a>
+      <a href="#neighborhoods" class="magnetic text-[#78716c] hover:text-[#D4A76A] transition font-semibold text-sm flex items-center gap-2 px-4 py-3">
+        Explore Neighborhoods <iconify-icon icon="solar:arrow-down-linear" width="14"></iconify-icon>
+      </a>
+    </div>
+
+    <!-- Organic stat bubbles -->
+    <div class="flex justify-center gap-6 mt-16">
+      <div class="bg-white rounded-[24px] px-6 py-4 shadow-sm border border-[#1c1917]/4 float-slow">
+        <div class="text-2xl font-bold text-[#1c1917]">500+</div>
+        <div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c]">Homes Sold</div>
+      </div>
+      <div class="bg-white rounded-[24px] px-6 py-4 shadow-sm border border-[#1c1917]/4 float-slow-d">
+        <div class="text-2xl font-bold text-[#1c1917]">12</div>
+        <div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c]">Years in SD</div>
+      </div>
+      <div class="bg-white rounded-[24px] px-6 py-4 shadow-sm border border-[#1c1917]/4 float-slow" style="animation-delay:-3s">
+        <div class="text-2xl font-bold text-[#1c1917]">$200M+</div>
+        <div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c]">Volume</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Curved bottom hero image -->
+  <div class="absolute bottom-0 left-0 right-0 h-[250px] overflow-hidden" style="border-radius:50% 50% 0 0 / 100% 100% 0 0">
+    <img src="https://images.unsplash.com/photo-1605405747954-4c456b7e6e84?w=1600&q=80&fit=crop" alt="San Diego" class="w-full h-full object-cover object-bottom">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#faf5ee] via-transparent to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     NEIGHBORHOODS — Organic blob cards
+     ============================================ -->
+<section id="neighborhoods" class="py-24 px-6 md:px-12 relative overflow-hidden bg-[#faf5ee] wave-bottom">
+  <!-- Background blobs -->
+  <div class="blob bg-[#d4f5e9]/30 w-[350px] h-[350px] top-[10%] right-[-3%]" style="filter:blur(60px);animation-delay:-4s"></div>
+
+  <div class="max-w-[1300px] mx-auto relative z-10">
+    <div class="text-center mb-16">
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-4 fade-up">Explore Neighborhoods</span>
+      <h2 class="font-display text-4xl md:text-6xl font-300 text-[#1c1917] fade-up" style="font-weight:300">Find your <em class="italic text-[#D4A76A]">perfect place</em></h2>
+    </div>
+
+    <!-- Filters — pills -->
+    <div class="flex flex-wrap justify-center gap-3 mb-14 fade-up" id="nFilters">
+      <button class="org-pill org-pill-light on" data-filter="all" onclick="filterN('all')">All Regions</button>
+      <button class="org-pill org-pill-light" data-filter="Coastal" onclick="filterN('Coastal')">Coastal</button>
+      <button class="org-pill org-pill-light" data-filter="Urban" onclick="filterN('Urban')">Urban</button>
+      <button class="org-pill org-pill-light" data-filter="North County" onclick="filterN('North County')">North County</button>
+    </div>
+
+    <!-- Organic grid: mixed sizes, large radius, images with curved clip-paths -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="nGrid">
+
+      <!-- La Jolla — span 2 cols -->
+      <div class="n-item org-card lg:col-span-2 relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4" data-region="Coastal">
+        <div class="h-[350px] overflow-hidden" style="border-radius:30px 30px 50% 50% / 30px 30px 20% 20%">
+          <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1200&q=80&fit=crop" alt="La Jolla" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="p-8">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="bg-[#daf0ff] text-[#1a7a9a] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Coastal</span>
+            <span class="text-[#78716c] text-sm">$2.4M+</span>
+          </div>
+          <h3 class="font-display text-3xl text-[#1c1917] mb-2" style="font-weight:500">La Jolla</h3>
+          <p class="text-[#78716c] text-sm font-light leading-relaxed">Coastal luxury with world-class beaches, fine dining, and the iconic Cove. High-end real estate meets laid-back California living.</p>
+        </div>
+      </div>
+
+      <!-- North Park -->
+      <div class="n-item org-card relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4" data-region="Urban">
+        <div class="h-[250px] overflow-hidden" style="border-radius:30px 30px 60% 40% / 30px 30px 15% 25%">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80&fit=crop" alt="North Park" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="p-6">
+          <span class="bg-[#ece4ff] text-[#7c3aed] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Urban</span>
+          <h3 class="font-display text-2xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">North Park</h3>
+          <p class="text-[#78716c] text-xs font-light">Craft beer, walkable streets, arts scene. $875K</p>
+        </div>
+      </div>
+
+      <!-- Coronado -->
+      <div class="n-item org-card relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4" data-region="Coastal">
+        <div class="h-[250px] overflow-hidden" style="border-radius:30px 30px 40% 60% / 30px 30px 25% 15%">
+          <img src="https://images.unsplash.com/photo-1548587996-a9e9e2e7e069?w=800&q=80&fit=crop" alt="Coronado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="p-6">
+          <span class="bg-[#daf0ff] text-[#1a7a9a] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Island</span>
+          <h3 class="font-display text-2xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">Coronado</h3>
+          <p class="text-[#78716c] text-xs font-light">Island living, Hotel Del, pristine beaches. $2.1M+</p>
+        </div>
+      </div>
+
+      <!-- Encinitas — span 2 cols -->
+      <div class="n-item org-card lg:col-span-2 relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4 flex flex-col md:flex-row" data-region="North County">
+        <div class="md:w-1/2 h-[250px] md:h-auto overflow-hidden" style="border-radius:30px 0 0 30px">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&fit=crop" alt="Encinitas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="md:w-1/2 p-8 flex flex-col justify-center">
+          <span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full w-fit">North County</span>
+          <h3 class="font-display text-3xl text-[#1c1917] mt-4 mb-2" style="font-weight:500">Encinitas</h3>
+          <p class="text-[#78716c] text-sm font-light leading-relaxed mb-3">Surf culture, farmers markets, and the kind of sunset that makes you forget you have a mortgage. Small-town California at its best.</p>
+          <span class="text-[#D4A76A] text-sm font-bold">$1.8M median</span>
+        </div>
+      </div>
+
+      <!-- Pacific Beach -->
+      <div class="n-item org-card relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4" data-region="Coastal">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px 30px 50% 50% / 30px 30px 20% 20%">
+          <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&fit=crop" alt="Pacific Beach" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="p-6">
+          <span class="bg-[#daf0ff] text-[#1a7a9a] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Coastal</span>
+          <h3 class="font-display text-2xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">Pacific Beach</h3>
+          <p class="text-[#78716c] text-xs font-light">Boardwalk, beach bars, non-stop energy. $1.1M</p>
+        </div>
+      </div>
+
+      <!-- Hillcrest -->
+      <div class="n-item org-card relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4" data-region="Urban">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px 30px 40% 60% / 30px 30px 25% 15%">
+          <img src="https://images.unsplash.com/photo-1582407947092-47cee2e83038?w=800&q=80&fit=crop" alt="Hillcrest" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="p-6">
+          <span class="bg-[#ece4ff] text-[#7c3aed] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Urban</span>
+          <h3 class="font-display text-2xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">Hillcrest</h3>
+          <p class="text-[#78716c] text-xs font-light">Colorful, inclusive, full of character. $750K</p>
+        </div>
+      </div>
+
+      <!-- Del Mar -->
+      <div class="n-item org-card relative group cursor-pointer bg-white shadow-sm border border-[#1c1917]/4" data-region="Coastal">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80&fit=crop" alt="Del Mar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="p-6">
+          <span class="bg-[#ffecd2] text-[#c2410c] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Coastal</span>
+          <h3 class="font-display text-2xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">Del Mar</h3>
+          <p class="text-[#78716c] text-xs font-light">Ocean bluffs, understated luxury. $3.2M+</p>
+        </div>
+      </div>
+
+      <!-- University Heights -->
+      <div class="n-item org-card relative group cursor-pointer bg-[#2C3E50] shadow-sm" data-region="Urban">
+        <div class="p-8">
+          <span class="bg-white/10 text-white/60 text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1.5 rounded-full">Urban</span>
+          <h3 class="font-display text-3xl text-white mt-4 mb-2" style="font-weight:500">University Heights</h3>
+          <p class="text-white/50 text-sm font-light leading-relaxed mb-4">Quiet tree-lined streets with easy access to everything. A hidden gem for buyers who want urban convenience without the noise.</p>
+          <span class="text-[#D4A76A] text-sm font-bold">$825K median</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     ABOUT — Organic profile with curved photo
+     ============================================ -->
+<section id="about" class="py-32 px-6 md:px-12 bg-[#ece4ff]/20 wave-top relative overflow-hidden">
+  <div class="blob bg-[#ffecd2]/40 w-[400px] h-[400px] bottom-[10%] right-[-5%]" style="filter:blur(70px);animation-delay:-8s"></div>
+
+  <div class="max-w-[1200px] mx-auto relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Photo with organic mask -->
+      <div class="relative">
+        <div class="relative overflow-hidden" style="border-radius:40% 60% 70% 30% / 40% 50% 60% 50%">
+          <img src="../william-routt-profile.png" alt="William Routt" class="w-full h-auto">
+        </div>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-4 right-8 bg-white rounded-[24px] px-6 py-4 shadow-lg border border-[#1c1917]/4 float-slow">
+          <div class="flex items-center gap-3">
+            <iconify-icon icon="solar:home-smile-bold" width="24" class="text-[#D4A76A]"></iconify-icon>
+            <div><div class="text-xl font-bold text-[#1c1917]">500+</div><div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c]">Homes Sold</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div>
+        <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-4 fade-up">About William</span>
+        <h2 class="font-display text-4xl md:text-5xl text-[#1c1917] mb-8 fade-up" style="font-weight:300">Hi, I'm <em class="italic text-[#D4A76A]">William</em></h2>
+        <p class="text-[#78716c] text-base font-light leading-[1.8] mb-5 fade-up">I've been a San Diego real estate broker for 12 years, helping hundreds of families find their perfect neighborhood. But before I ever sold a home, I fell in love with San Diego as a place.</p>
+        <p class="text-[#78716c] text-base font-light leading-[1.8] mb-10 fade-up">That's why I started Hello San Diego — a media company that helps people discover and fall in love with San Diego the way I did.</p>
+
+        <div class="space-y-5 fade-up">
+          <div class="flex items-start gap-4 bg-white/80 backdrop-blur-sm rounded-[20px] p-4 border border-[#1c1917]/4">
+            <div class="w-10 h-10 rounded-full bg-[#daf0ff] flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:videocamera-record-bold" width="20" class="text-[#1a7a9a]"></iconify-icon></div>
+            <div><span class="text-sm font-semibold text-[#1c1917]">Video-First Approach</span><span class="text-xs text-[#78716c] font-light block mt-1">Real walkthroughs, honest commentary — not stock photos.</span></div>
+          </div>
+          <div class="flex items-start gap-4 bg-white/80 backdrop-blur-sm rounded-[20px] p-4 border border-[#1c1917]/4">
+            <div class="w-10 h-10 rounded-full bg-[#d4f5e9] flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:map-point-favourite-bold" width="20" class="text-[#15803d]"></iconify-icon></div>
+            <div><span class="text-sm font-semibold text-[#1c1917]">Hyperlocal Knowledge</span><span class="text-xs text-[#78716c] font-light block mt-1">I know which coffee shop has the best cortado and where to park at Moonlight Beach.</span></div>
+          </div>
+          <div class="flex items-start gap-4 bg-white/80 backdrop-blur-sm rounded-[20px] p-4 border border-[#1c1917]/4">
+            <div class="w-10 h-10 rounded-full bg-[#ffecd2] flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:hand-shake-bold" width="20" class="text-[#c2410c]"></iconify-icon></div>
+            <div><span class="text-sm font-semibold text-[#1c1917]">No Pressure, Ever</span><span class="text-xs text-[#78716c] font-light block mt-1">Here to educate and guide — not push you into a sale.</span></div>
+          </div>
+          <div class="flex items-start gap-4 bg-white/80 backdrop-blur-sm rounded-[20px] p-4 border border-[#1c1917]/4">
+            <div class="w-10 h-10 rounded-full bg-[#ece4ff] flex items-center justify-center flex-shrink-0"><iconify-icon icon="solar:chat-round-dots-bold" width="20" class="text-[#7c3aed]"></iconify-icon></div>
+            <div><span class="text-sm font-semibold text-[#1c1917]">Always Responsive</span><span class="text-xs text-[#78716c] font-light block mt-1">Usually within an hour. Real estate moves fast.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     LISTINGS — Organic cards with curved images
+     ============================================ -->
+<section id="listings" class="py-24 px-6 md:px-12 bg-[#faf5ee] relative overflow-hidden">
+  <div class="max-w-[1300px] mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-4 fade-up">Search Homes</span>
+      <h2 class="font-display text-4xl md:text-6xl font-300 text-[#1c1917] fade-up" style="font-weight:300">Active <em class="italic text-[#D4A76A]">listings</em></h2>
+    </div>
+
+    <!-- Search — rounded everything -->
+    <div class="bg-white rounded-[30px] p-5 border border-[#1c1917]/4 shadow-sm mb-10 fade-up">
+      <div class="flex flex-col md:flex-row gap-4">
+        <input type="text" placeholder="Search by neighborhood, zip, or address..." class="flex-1 bg-[#faf5ee] rounded-full px-6 py-3.5 text-sm placeholder-[#78716c]/50 focus:outline-none focus:ring-2 focus:ring-[#D4A76A]/20 border border-[#1c1917]/4">
+        <div class="flex gap-3">
+          <select class="bg-[#faf5ee] rounded-full px-4 py-3 text-xs text-[#78716c] appearance-none cursor-pointer border border-[#1c1917]/4 focus:outline-none"><option>Beds</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option></select>
+          <select class="bg-[#faf5ee] rounded-full px-4 py-3 text-xs text-[#78716c] appearance-none cursor-pointer border border-[#1c1917]/4 focus:outline-none"><option>Baths</option><option>1+</option><option>2+</option><option>3+</option></select>
+          <select class="bg-[#faf5ee] rounded-full px-4 py-3 text-xs text-[#78716c] appearance-none cursor-pointer border border-[#1c1917]/4 focus:outline-none"><option>Type</option><option>House</option><option>Condo</option><option>Townhouse</option></select>
+        </div>
+        <button class="magnetic bg-[#D4A76A] text-white px-8 py-3.5 rounded-full font-bold text-sm shadow-[0_4px_16px_rgba(212,167,106,0.3)]">Search</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px 30px 50% 50% / 30px 30px 15% 15%">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80&fit=crop" alt="Home" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute top-4 left-4"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Active</span></div>
+        </div>
+        <div class="p-6"><h3 class="font-display text-2xl text-[#1c1917]" style="font-weight:600">$2,400,000</h3><p class="text-[#78716c] text-xs mt-1">7824 Eads Ave, La Jolla</p><div class="flex gap-3 mt-3 text-[11px] text-[#78716c]"><span>4 bd</span><span>3 ba</span><span>2,850 sf</span></div></div>
+      </div>
+      <div class="org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px 30px 40% 60% / 30px 30px 20% 10%">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&fit=crop" alt="Home" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute top-4 left-4"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Active</span></div>
+        </div>
+        <div class="p-6"><h3 class="font-display text-2xl text-[#1c1917]" style="font-weight:600">$1,250,000</h3><p class="text-[#78716c] text-xs mt-1">2348 University Ave, North Park</p><div class="flex gap-3 mt-3 text-[11px] text-[#78716c]"><span>3 bd</span><span>2 ba</span><span>1,680 sf</span></div></div>
+      </div>
+      <div class="org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&fit=crop" alt="Home" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute top-4 left-4"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Active</span></div>
+        </div>
+        <div class="p-6"><h3 class="font-display text-2xl text-[#1c1917]" style="font-weight:600">$875,000</h3><p class="text-[#78716c] text-xs mt-1">4521 Park Blvd, University Heights</p><div class="flex gap-3 mt-3 text-[11px] text-[#78716c]"><span>2 bd</span><span>2 ba</span><span>1,120 sf</span></div></div>
+      </div>
+      <div class="org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px 30px 60% 40% / 30px 30px 10% 20%">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80&fit=crop" alt="Home" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute top-4 left-4"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Active</span></div>
+        </div>
+        <div class="p-6"><h3 class="font-display text-2xl text-[#1c1917]" style="font-weight:600">$625,000</h3><p class="text-[#78716c] text-xs mt-1">3940 Gresham St #224, PB</p><div class="flex gap-3 mt-3 text-[11px] text-[#78716c]"><span>1 bd</span><span>1 ba</span><span>720 sf</span></div></div>
+      </div>
+      <div class="org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px">
+          <img src="https://images.unsplash.com/photo-1600585153490-76fb20a32601?w=800&q=80&fit=crop" alt="Home" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute top-4 left-4"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Active</span></div>
+        </div>
+        <div class="p-6"><h3 class="font-display text-2xl text-[#1c1917]" style="font-weight:600">$1,875,000</h3><p class="text-[#78716c] text-xs mt-1">1610 Sunset Cliffs, OB</p><div class="flex gap-3 mt-3 text-[11px] text-[#78716c]"><span>3 bd</span><span>2.5 ba</span><span>2,100 sf</span></div></div>
+      </div>
+      <div class="org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer">
+        <div class="h-[220px] overflow-hidden" style="border-radius:30px 30px 50% 50% / 30px 30px 20% 20%">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80&fit=crop" alt="Home" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute top-4 left-4"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Active</span></div>
+        </div>
+        <div class="p-6"><h3 class="font-display text-2xl text-[#1c1917]" style="font-weight:600">$950,000</h3><p class="text-[#78716c] text-xs mt-1">827 Fern Glen, Encinitas</p><div class="flex gap-3 mt-3 text-[11px] text-[#78716c]"><span>3 bd</span><span>2.5 ba</span><span>1,450 sf</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     ARTICLES + THINGS TO DO — Organic flowing sections
+     ============================================ -->
+<section id="articles" class="py-24 px-6 md:px-12 bg-[#2C3E50] relative overflow-hidden wave-top wave-bottom" style="z-index:3">
+  <div class="blob bg-[#D4A76A]/10 w-[500px] h-[500px] top-[20%] right-[-10%]" style="filter:blur(80px)"></div>
+  <div class="max-w-[1200px] mx-auto relative z-10">
+    <div class="text-center mb-14">
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-4">Articles</span>
+      <h2 class="font-display text-4xl md:text-6xl text-white" style="font-weight:300">Insights & <em class="italic text-[#D4A76A]">guides</em></h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-10" id="aFilters">
+      <button class="org-pill on" style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)" data-filter="all" onclick="filterA('all')">All</button>
+      <button class="org-pill" style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)" data-filter="Real Estate" onclick="filterA('Real Estate')">Real Estate</button>
+      <button class="org-pill" style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)" data-filter="Neighborhoods" onclick="filterA('Neighborhoods')">Neighborhoods</button>
+      <button class="org-pill" style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)" data-filter="Things To Do" onclick="filterA('Things To Do')">Things To Do</button>
+      <button class="org-pill" style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)" data-filter="San Diego News" onclick="filterA('San Diego News')">News</button>
+    </div>
+
+    <div class="space-y-4" id="aGrid">
+      <a href="#" class="a-item block bg-white/5 rounded-[24px] p-6 md:p-8 border border-white/8 group hover:bg-white/10 transition" data-category="Real Estate">
+        <span class="bg-[#D4A76A]/20 text-[#D4A76A] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1 rounded-full">Real Estate</span>
+        <h3 class="font-display text-xl md:text-2xl text-white mt-4 mb-2 group-hover:text-[#D4A76A] transition" style="font-weight:500">San Diego Home Prices: What Buyers Need to Know in 2026</h3>
+        <p class="text-white/30 text-sm font-light">The market is shifting. Here's what rising inventory and stable rates mean for your buying power. <span class="text-white/20">Feb 12 · 8 min</span></p>
+      </a>
+      <a href="#" class="a-item block bg-white/5 rounded-[24px] p-6 md:p-8 border border-white/8 group hover:bg-white/10 transition" data-category="Neighborhoods">
+        <span class="bg-[#D4A76A]/20 text-[#D4A76A] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1 rounded-full">Neighborhoods</span>
+        <h3 class="font-display text-xl md:text-2xl text-white mt-4 mb-2 group-hover:text-[#D4A76A] transition" style="font-weight:500">Living in Encinitas: The Complete Guide</h3>
+        <p class="text-white/30 text-sm font-light">Surf culture, farmers markets, and small-town charm. <span class="text-white/20">Feb 9 · 10 min</span></p>
+      </a>
+      <a href="#" class="a-item block bg-white/5 rounded-[24px] p-6 md:p-8 border border-white/8 group hover:bg-white/10 transition" data-category="Things To Do">
+        <span class="bg-[#D4A76A]/20 text-[#D4A76A] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1 rounded-full">Things To Do</span>
+        <h3 class="font-display text-xl md:text-2xl text-white mt-4 mb-2 group-hover:text-[#D4A76A] transition" style="font-weight:500">Best Beaches for Families in San Diego County</h3>
+        <p class="text-white/30 text-sm font-light">Calm waters, lifeguards, and clean facilities. <span class="text-white/20">Feb 7 · 5 min</span></p>
+      </a>
+      <a href="#" class="a-item block bg-white/5 rounded-[24px] p-6 md:p-8 border border-white/8 group hover:bg-white/10 transition" data-category="Real Estate">
+        <span class="bg-[#D4A76A]/20 text-[#D4A76A] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1 rounded-full">Real Estate</span>
+        <h3 class="font-display text-xl md:text-2xl text-white mt-4 mb-2 group-hover:text-[#D4A76A] transition" style="font-weight:500">Should You Buy or Rent in San Diego? A 2026 Breakdown</h3>
+        <p class="text-white/30 text-sm font-light">We ran the numbers. <span class="text-white/20">Feb 4 · 7 min</span></p>
+      </a>
+      <a href="#" class="a-item block bg-white/5 rounded-[24px] p-6 md:p-8 border border-white/8 group hover:bg-white/10 transition" data-category="Neighborhoods">
+        <span class="bg-[#D4A76A]/20 text-[#D4A76A] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1 rounded-full">Neighborhoods</span>
+        <h3 class="font-display text-xl md:text-2xl text-white mt-4 mb-2 group-hover:text-[#D4A76A] transition" style="font-weight:500">North Park vs. South Park: Which One's Right for You?</h3>
+        <p class="text-white/30 text-sm font-light">Worlds apart in vibe. <span class="text-white/20">Feb 1 · 6 min</span></p>
+      </a>
+      <a href="#" class="a-item block bg-white/5 rounded-[24px] p-6 md:p-8 border border-white/8 group hover:bg-white/10 transition" data-category="San Diego News">
+        <span class="bg-[#D4A76A]/20 text-[#D4A76A] text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-1 rounded-full">SD News</span>
+        <h3 class="font-display text-xl md:text-2xl text-white mt-4 mb-2 group-hover:text-[#D4A76A] transition" style="font-weight:500">New Trolley Extension Changes the Game for East County</h3>
+        <p class="text-white/30 text-sm font-light">What it means for home values. <span class="text-white/20">Jan 29 · 4 min</span></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     THINGS TO DO — Organic grid
+     ============================================ -->
+<section id="things" class="py-24 px-6 md:px-12 bg-[#faf5ee] relative overflow-hidden" style="margin-top:60px">
+  <div class="max-w-[1300px] mx-auto">
+    <div class="text-center mb-14">
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-4 fade-up">Things To Do</span>
+      <h2 class="font-display text-4xl md:text-6xl text-[#1c1917] fade-up" style="font-weight:300">Best of <em class="italic text-[#D4A76A]">San Diego</em></h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-10 fade-up" id="ttdFilters">
+      <button class="org-pill org-pill-light on" data-filter="all" onclick="filterTTD('all')">All</button>
+      <button class="org-pill org-pill-light" data-filter="Food & Drink" onclick="filterTTD('Food & Drink')">Food</button>
+      <button class="org-pill org-pill-light" data-filter="Beaches" onclick="filterTTD('Beaches')">Beaches</button>
+      <button class="org-pill org-pill-light" data-filter="Breweries" onclick="filterTTD('Breweries')">Breweries</button>
+      <button class="org-pill org-pill-light" data-filter="Hiking" onclick="filterTTD('Hiking')">Hiking</button>
+      <button class="org-pill org-pill-light" data-filter="Coffee Shops" onclick="filterTTD('Coffee Shops')">Coffee</button>
+      <button class="org-pill org-pill-light" data-filter="Events" onclick="filterTTD('Events')">Events</button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ttdGrid">
+      <div class="ttd-item org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer" data-category="Food & Drink">
+        <div class="h-[200px] overflow-hidden" style="border-radius:30px 30px 50% 50% / 30px 30px 15% 15%"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&q=80&fit=crop" alt="Tacos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+        <div class="p-6"><span class="bg-[#ffecd2] text-[#c2410c] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Food & Drink</span><h3 class="font-display text-xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">The 10 Best Taco Shops</h3><p class="text-[#78716c] text-xs font-light">Feb 10 · 5 min</p></div>
+      </div>
+      <div class="ttd-item org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer" data-category="Beaches">
+        <div class="h-[200px] overflow-hidden" style="border-radius:30px"><img src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=800&q=80&fit=crop" alt="Beach" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+        <div class="p-6"><span class="bg-[#daf0ff] text-[#1a7a9a] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Beaches</span><h3 class="font-display text-xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">5 Secret Beaches</h3><p class="text-[#78716c] text-xs font-light">Feb 8 · 4 min</p></div>
+      </div>
+      <div class="ttd-item org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer" data-category="Breweries">
+        <div class="h-[200px] overflow-hidden" style="border-radius:30px 30px 40% 60% / 30px 30px 20% 10%"><img src="https://images.unsplash.com/photo-1532634922-8fe0b757fb13?w=800&q=80&fit=crop" alt="Brewery" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+        <div class="p-6"><span class="bg-[#ffecd2] text-[#c2410c] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Breweries</span><h3 class="font-display text-xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">North Park Brewery Crawl</h3><p class="text-[#78716c] text-xs font-light">Feb 5 · 6 min</p></div>
+      </div>
+      <div class="ttd-item org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer" data-category="Hiking">
+        <div class="h-[200px] overflow-hidden" style="border-radius:30px"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80&fit=crop" alt="Hiking" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+        <div class="p-6"><span class="bg-[#d4f5e9] text-[#15803d] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Hiking</span><h3 class="font-display text-xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">7 Must-Do Hikes</h3><p class="text-[#78716c] text-xs font-light">Feb 3 · 7 min</p></div>
+      </div>
+      <div class="ttd-item org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer" data-category="Coffee Shops">
+        <div class="h-[200px] overflow-hidden" style="border-radius:30px 30px 60% 40% / 30px 30px 10% 20%"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80&fit=crop" alt="Coffee" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+        <div class="p-6"><span class="bg-[#ece4ff] text-[#7c3aed] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Coffee</span><h3 class="font-display text-xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">Best Cafes with WiFi</h3><p class="text-[#78716c] text-xs font-light">Jan 28 · 5 min</p></div>
+      </div>
+      <div class="ttd-item org-card bg-white shadow-sm border border-[#1c1917]/4 group cursor-pointer" data-category="Events">
+        <div class="h-[200px] overflow-hidden" style="border-radius:30px"><img src="https://images.unsplash.com/photo-1472653431158-6364773b2a56?w=800&q=80&fit=crop" alt="Events" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+        <div class="p-6"><span class="bg-[#ffe0e6] text-[#e11d48] text-[10px] font-bold tracking-[0.15em] uppercase px-3 py-1 rounded-full">Events</span><h3 class="font-display text-xl text-[#1c1917] mt-3 mb-1" style="font-weight:500">SD Events Calendar</h3><p class="text-[#78716c] text-xs font-light">Updated monthly</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     YOUTUBE — Organic video section
+     ============================================ -->
+<section class="py-24 px-6 md:px-12 bg-[#ece4ff]/20 relative overflow-hidden">
+  <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="relative overflow-hidden" style="border-radius:40% 60% 50% 50% / 50% 50% 60% 40%">
+      <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=1200&q=80&fit=crop" alt="YouTube" class="w-full h-auto">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="magnetic w-20 h-20 rounded-full bg-[#D4A76A] flex items-center justify-center shadow-[0_8px_32px_rgba(212,167,106,0.4)]">
+          <iconify-icon icon="solar:play-bold" width="28" class="text-white ml-1"></iconify-icon>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-4 fade-up">YouTube</span>
+      <h2 class="font-display text-4xl text-[#1c1917] mb-6 fade-up" style="font-weight:300">Explore San Diego <em class="italic text-[#D4A76A]">With Me</em></h2>
+      <p class="text-[#78716c] text-base font-light leading-[1.8] mb-8 fade-up">Every week I take you inside a different neighborhood — the streets, the food, the people, the vibe. No scripts. No stock footage. Just real San Diego.</p>
+      <div class="flex gap-8 mb-8">
+        <div class="bg-white rounded-[20px] px-5 py-3 border border-[#1c1917]/4"><div class="text-2xl font-bold text-[#1c1917]">15K+</div><div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c]">Subs</div></div>
+        <div class="bg-white rounded-[20px] px-5 py-3 border border-[#1c1917]/4"><div class="text-2xl font-bold text-[#1c1917]">200+</div><div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c]">Videos</div></div>
+      </div>
+      <a href="#" class="magnetic inline-flex items-center gap-3 bg-[#ff0000] text-white px-6 py-3 rounded-full font-bold text-sm shadow-[0_4px_16px_rgba(255,0,0,0.2)]">Subscribe on YouTube <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================
+     CONTACT + NEWSLETTER — Organic CTA
+     ============================================ -->
+<section id="contact" class="py-32 px-6 md:px-12 bg-[#faf5ee] relative overflow-hidden">
+  <div class="blob bg-[#daf0ff]/40 w-[400px] h-[400px] top-[10%] left-[-5%]" style="filter:blur(70px)"></div>
+  <div class="blob bg-[#ece4ff]/40 w-[300px] h-[300px] bottom-[10%] right-[-3%]" style="filter:blur(60px);animation-delay:-6s"></div>
+
+  <div class="max-w-[900px] mx-auto text-center relative z-10">
+    <h2 class="font-display text-5xl md:text-7xl text-[#1c1917] mb-6" style="font-weight:300">Ready to find your<br><em class="italic text-[#D4A76A]">place in San Diego?</em></h2>
+    <p class="text-[#78716c] text-base font-light max-w-lg mx-auto mb-10">Whether you're thinking about buying, selling, or just exploring — I'd love to help.</p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+      <a href="#" class="magnetic bg-[#2C3E50] text-white px-8 py-4 rounded-full font-bold text-sm inline-flex items-center gap-3 shadow-[0_8px_24px_rgba(44,62,80,0.2)]">Schedule a Call <iconify-icon icon="solar:arrow-right-linear" width="16"></iconify-icon></a>
+      <a href="#" class="magnetic text-[#78716c] hover:text-[#D4A76A] transition font-semibold text-sm">Send a Message</a>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="bg-white rounded-[30px] p-8 md:p-10 border border-[#1c1917]/4 shadow-sm max-w-xl mx-auto mb-10">
+      <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-[#D4A76A] block mb-2">The Weekly SD Edit</span>
+      <h3 class="font-display text-2xl text-[#1c1917] mb-2" style="font-weight:500">Local tips, every Friday.</h3>
+      <p class="text-[#78716c] text-xs font-light mb-6">Join 2,000+ San Diegans who start their weekend with us.</p>
+      <div class="flex gap-3">
+        <input type="email" placeholder="your@email.com" class="flex-1 bg-[#faf5ee] rounded-full px-5 py-3 text-sm border border-[#1c1917]/4 focus:outline-none focus:ring-2 focus:ring-[#D4A76A]/20 placeholder-[#78716c]/50">
+        <button class="magnetic bg-[#D4A76A] text-white px-6 py-3 rounded-full font-bold text-sm">Subscribe</button>
+      </div>
+    </div>
+
+    <!-- Extra CTAs -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl mx-auto">
+      <div class="bg-white rounded-[20px] p-5 border border-[#1c1917]/4 text-center">
+        <div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c] mb-2">Never Miss a Listing</div>
+        <a href="#" class="text-[#D4A76A] text-sm font-bold hover:text-[#B8862D] transition">Create Free Account</a>
+      </div>
+      <div class="bg-white rounded-[20px] p-5 border border-[#1c1917]/4 text-center">
+        <div class="text-[10px] font-bold tracking-[0.15em] uppercase text-[#78716c] mb-2">Not Sure Where to Start?</div>
+        <a href="#" class="text-[#D4A76A] text-sm font-bold hover:text-[#B8862D] transition">Chat With William</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-[#2C3E50] py-16 px-6 md:px-12" style="border-radius:40px 40px 0 0">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
+      <div class="col-span-2 md:col-span-1">
+        <img src="../hello-sd-logo.png" alt="Hello SD" class="h-10 w-auto brightness-0 invert opacity-60 mb-4">
+        <p class="text-white/30 text-xs font-light">Your guide to life in San Diego.</p>
+        <div class="flex gap-4 mt-6">
+          <a href="#" class="text-white/20 hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:youtube" width="20"></iconify-icon></a>
+          <a href="#" class="text-white/20 hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:instagram" width="20"></iconify-icon></a>
+          <a href="#" class="text-white/20 hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:tiktok" width="20"></iconify-icon></a>
+          <a href="#" class="text-white/20 hover:text-[#D4A76A] transition"><iconify-icon icon="mdi:linkedin" width="20"></iconify-icon></a>
+        </div>
+      </div>
+      <div><div class="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30 mb-4">Neighborhoods</div><div class="space-y-2"><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">La Jolla</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">North Park</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Coronado</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Encinitas</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">All Neighborhoods</a></div></div>
+      <div><div class="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30 mb-4">Resources</div><div class="space-y-2"><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Search Homes</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Things To Do</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Articles</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">About William</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Contact</a></div></div>
+      <div><div class="text-[10px] font-bold tracking-[0.15em] uppercase text-white/30 mb-4">Legal</div><div class="space-y-2"><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Privacy Policy</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">Terms of Use</a><a href="#" class="block text-xs text-white/25 hover:text-[#D4A76A] transition">DRE #01234567</a></div></div>
+    </div>
+    <div class="border-t border-white/8 pt-8 flex justify-between items-center">
+      <span class="text-[10px] text-white/15 font-light">&copy; 2026 Hello San Diego</span>
+      <span class="text-[10px] text-white/15 font-light">San Diego's Local Source</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- SCRIPTS -->
+<script>
+const lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),orientation:'vertical',smoothWheel:true});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>{lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+
+// Nav scroll
+const navPill=document.getElementById('navPill');
+window.addEventListener('scroll',()=>{navPill.classList.toggle('scrolled',window.scrollY>100)});
+
+// Fade-ups
+document.querySelectorAll('.fade-up').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',toggleActions:'play none none reverse'}})});
+
+// Organic card entrances
+document.querySelectorAll('.org-card').forEach((el,i)=>{gsap.fromTo(el,{opacity:0,y:50,scale:.96},{opacity:1,y:0,scale:1,duration:.8,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',toggleActions:'play none none reverse'}})});
+
+// Mobile nav
+const mobBtn=document.getElementById('mobBtn');const mobClose=document.getElementById('mobClose');const mobMenu=document.getElementById('mobMenu');
+mobBtn?.addEventListener('click',()=>{mobMenu.style.display='flex';lenis.stop()});
+mobClose?.addEventListener('click',()=>{mobMenu.style.display='none';lenis.start()});
+document.querySelectorAll('.mob-link').forEach(l=>l.addEventListener('click',()=>{mobMenu.style.display='none';lenis.start()}));
+
+// Filters
+function filterN(r){document.querySelectorAll('#nFilters .org-pill').forEach(b=>b.classList.toggle('on',b.dataset.filter===r));document.querySelectorAll('.n-item').forEach(i=>i.style.display=(r==='all'||i.dataset.region===r)?'':'none')}
+function filterA(c){document.querySelectorAll('#aFilters .org-pill').forEach(b=>b.classList.toggle('on',b.dataset.filter===c));document.querySelectorAll('.a-item').forEach(i=>i.style.display=(c==='all'||i.dataset.category===c)?'':'none')}
+function filterTTD(c){document.querySelectorAll('#ttdFilters .org-pill').forEach(b=>b.classList.toggle('on',b.dataset.filter===c));document.querySelectorAll('.ttd-item').forEach(i=>i.style.display=(c==='all'||i.dataset.category===c)?'':'none')}
+</script>
+</body>
+</html>

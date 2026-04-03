@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello San Diego — Your Guide to Life in San Diego</title>
+<meta name="description" content="Neighborhoods, homes, local eats, hidden beaches, and everything in between — curated by someone who actually lives here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Iconify -->
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<!-- Lenis Smooth Scroll -->
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #2C3E50;
+  --navy-deep: #1a2a3a;
+  --gold: #D4A76A;
+  --gold-light: #E8C99B;
+  --gold-dark: #B8862D;
+  --cream: #FDF6EC;
+  --cream-dark: #F5EDE0;
+  --white: #FFFFFF;
+  --text-dark: #1c1917;
+  --text-medium: #57534e;
+  --text-light: #a8a29e;
+  --ocean: #1a7a9a;
+  --sunset: #E87461;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+html { overflow-x: hidden; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+::selection { background: var(--navy); color: var(--cream); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+.container { max-width: 1340px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+
+/* ===== NAV ===== */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; padding: 1.25rem 0; transition: all 0.5s; }
+.nav.scrolled { background: rgba(253, 246, 236, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 0 rgba(212, 167, 106, 0.15); }
+.nav.nav-hidden { transform: translateY(-100%); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { display: flex; align-items: center; gap: 0.5rem; }
+.nav-logo img { height: 40px; width: auto; transition: all 0.3s; }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-link { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; color: rgba(255, 253, 249, 0.75); transition: color 0.3s; position: relative; }
+.nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width 0.4s var(--ease); }
+.nav-link:hover { color: var(--white); }
+.nav-link:hover::after { width: 100%; }
+.nav.scrolled .nav-link { color: var(--text-medium); }
+.nav.scrolled .nav-link:hover { color: var(--text-dark); }
+.nav-cta { padding: 0.55rem 1.4rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; background: var(--gold); color: var(--navy-deep); border-radius: 100px; transition: all 0.3s; box-shadow: 0 2px 12px rgba(212, 167, 106, 0.25); }
+.nav-cta:hover { background: var(--gold-dark); box-shadow: 0 4px 20px rgba(212, 167, 106, 0.35); transform: translateY(-1px); }
+.nav-hamburger { display: none; width: 26px; height: 16px; position: relative; cursor: pointer; z-index: 600; }
+.nav-hamburger span { position: absolute; left: 0; width: 100%; height: 1px; background: var(--white); transition: all 0.3s; }
+.nav.scrolled .nav-hamburger span { background: var(--text-dark); }
+.nav-hamburger span:nth-child(1) { top: 0; }
+.nav-hamburger span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.nav-hamburger span:nth-child(3) { bottom: 0; width: 50%; }
+.mobile-nav { position: fixed; inset: 0; z-index: 550; background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; visibility: hidden; transition: all 0.5s; }
+.mobile-nav.open { opacity: 1; visibility: visible; }
+.mobile-nav a { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; font-style: italic; color: var(--navy); }
+
+/* ===== HERO ===== */
+.hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55) saturate(0.9); }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(26, 42, 58, 0.3) 0%, rgba(26, 42, 58, 0.75) 100%); }
+.hero-bg-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 30%; background: linear-gradient(to top, var(--cream), transparent); z-index: 1; }
+.hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; padding: 0 2rem; }
+.hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.5rem; font-weight: 600; }
+.hero-title { font-family: var(--font-display); font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 300; line-height: 0.95; color: var(--white); letter-spacing: -0.02em; font-style: italic; }
+.hero-title strong { font-weight: 600; font-style: normal; }
+.hero-sub { font-size: clamp(0.85rem, 1.1vw, 1rem); font-weight: 300; line-height: 1.8; color: rgba(255, 253, 249, 0.75); max-width: 540px; margin: 1.5rem auto 0; }
+.hero-search { margin-top: 2.5rem; display: flex; max-width: 520px; margin-left: auto; margin-right: auto; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 100px; overflow: hidden; padding: 0.35rem; }
+.hero-search input { flex: 1; padding: 0.85rem 1.5rem; font-size: 0.88rem; font-family: var(--font-body); background: transparent; border: none; color: var(--white); outline: none; }
+.hero-search input::placeholder { color: rgba(255, 255, 255, 0.5); }
+.hero-search button { padding: 0.8rem 2rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--gold); color: var(--navy-deep); border-radius: 100px; border: none; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+.hero-search button:hover { background: var(--gold-dark); transform: scale(1.02); }
+
+/* ===== SECTION COMMON ===== */
+.section { padding: clamp(6rem, 14vh, 10rem) 0; position: relative; }
+.section-label { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
+.section-title { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 400; line-height: 1.15; color: var(--text-dark); font-style: italic; }
+.section-title strong { font-weight: 600; font-style: normal; color: var(--navy); }
+
+/* Reveal animations */
+.reveal-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal-up.visible { opacity: 1; transform: translateY(0); }
+.reveal-right { opacity: 0; transform: translateX(-40px); transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth); }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.reveal-left { opacity: 0; transform: translateX(40px); transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth); }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-center { opacity: 0; transform: scale(0.95); transition: opacity 1s var(--ease-smooth), transform 1s var(--ease-smooth); }
+.reveal-center.visible { opacity: 1; transform: scale(1); }
+.fd1 { transition-delay: 0.1s; } .fd2 { transition-delay: 0.2s; } .fd3 { transition-delay: 0.3s; } .fd4 { transition-delay: 0.4s; }
+
+/* ===== NEIGHBORHOODS ===== */
+.neighborhoods { background: var(--cream); }
+.neighborhoods-header { text-align: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.neighborhoods-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.neighborhood-card { position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; group: true; }
+.neighborhood-card-img { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+.neighborhood-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease), filter 0.8s; }
+.neighborhood-card:hover .neighborhood-card-img img { transform: scale(1.06); filter: brightness(0.85); }
+.neighborhood-card-img::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60%; background: linear-gradient(to top, rgba(26, 42, 58, 0.85), transparent); pointer-events: none; z-index: 1; }
+.neighborhood-card-tag { position: absolute; top: 1rem; left: 1rem; z-index: 3; padding: 0.3rem 0.75rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(212, 167, 106, 0.9); color: var(--navy-deep); border-radius: 100px; backdrop-filter: blur(4px); }
+.neighborhood-card-info { position: absolute; bottom: 0; left: 0; right: 0; padding: clamp(1.25rem, 2vw, 1.75rem); z-index: 2; }
+.neighborhood-card-name { font-family: var(--font-display); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 500; color: var(--white); margin-bottom: 0.25rem; }
+.neighborhood-card-stat { font-size: 0.7rem; letter-spacing: 0.05em; color: var(--gold-light); font-weight: 500; margin-bottom: 0.4rem; }
+.neighborhood-card-teaser { font-size: 0.75rem; font-weight: 300; line-height: 1.6; color: rgba(255, 255, 255, 0.7); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.neighborhood-card-arrow { position: absolute; top: 1rem; right: 1rem; z-index: 3; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1rem; opacity: 0; transform: translate(-8px, 8px); transition: all 0.5s var(--ease); }
+.neighborhood-card:hover .neighborhood-card-arrow { opacity: 1; transform: translate(0, 0); }
+.neighborhoods-cta { text-align: center; margin-top: 3rem; }
+.neighborhoods-cta a { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--gold-dark); letter-spacing: 0.05em; transition: color 0.3s, gap 0.3s; }
+.neighborhoods-cta a:hover { color: var(--navy); gap: 0.75rem; }
+
+/* ===== ARTICLES ===== */
+.articles { background: var(--cream-dark); }
+.articles-header { text-align: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.article-card { background: var(--white); border: 1px solid rgba(212, 167, 106, 0.12); border-radius: 12px; overflow: hidden; transition: all 0.5s var(--ease); cursor: pointer; }
+.article-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(44, 62, 80, 0.08); }
+.article-card-img { aspect-ratio: 16/10; overflow: hidden; position: relative; }
+.article-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.article-card:hover .article-card-img img { transform: scale(1.05); }
+.article-card-badge { position: absolute; top: 1rem; left: 1rem; z-index: 2; padding: 0.3rem 0.75rem; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: var(--navy); color: var(--gold-light); border-radius: 100px; }
+.article-card-body { padding: 1.5rem; }
+.article-card-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; line-height: 1.35; margin-bottom: 0.6rem; color: var(--text-dark); }
+.article-card-teaser { font-size: 0.82rem; font-weight: 300; line-height: 1.7; color: var(--text-medium); margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.article-card-meta { font-size: 0.68rem; color: var(--text-light); letter-spacing: 0.02em; }
+.articles-cta { text-align: center; margin-top: 3rem; }
+.articles-cta a { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--gold-dark); letter-spacing: 0.05em; transition: color 0.3s, gap 0.3s; }
+.articles-cta a:hover { color: var(--navy); gap: 0.75rem; }
+
+/* ===== YOUTUBE ===== */
+.youtube { background: var(--cream); overflow: hidden; }
+.youtube-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+.youtube-text { max-width: 480px; }
+.youtube-text .section-title { margin-bottom: 1.25rem; }
+.youtube-body { font-size: 0.9rem; font-weight: 300; line-height: 1.9; color: var(--text-medium); margin-bottom: 2rem; }
+.youtube-stats { display: flex; gap: 2rem; margin-bottom: 2rem; }
+.youtube-stat { padding-left: 1rem; border-left: 2px solid var(--gold); }
+.youtube-stat-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--navy); }
+.youtube-stat-label { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-top: 0.15rem; }
+.youtube-visual { position: relative; }
+.youtube-video-wrap { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; cursor: pointer; box-shadow: 0 20px 60px rgba(44, 62, 80, 0.12); }
+.youtube-video-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease), filter 0.6s; }
+.youtube-video-wrap:hover img { transform: scale(1.03); filter: brightness(0.8); }
+.youtube-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(212, 167, 106, 0.4); transition: all 0.3s; }
+.youtube-video-wrap:hover .youtube-play { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 12px 40px rgba(212, 167, 106, 0.5); }
+.youtube-play iconify-icon { font-size: 1.75rem; color: var(--navy-deep); margin-left: 3px; }
+.btn-navy { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.9rem 2rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: var(--navy); color: var(--gold-light); border-radius: 100px; transition: all 0.4s; box-shadow: 0 4px 20px rgba(44, 62, 80, 0.2); position: relative; overflow: hidden; }
+.btn-navy:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(44, 62, 80, 0.3); background: var(--navy-deep); }
+
+/* ===== MID-PAGE SEARCH CTA ===== */
+.search-cta { position: relative; min-height: 50vh; display: flex; align-items: center; overflow: hidden; }
+.search-cta-bg { position: absolute; inset: 0; }
+.search-cta-bg img { width: 100%; height: 120%; object-fit: cover; filter: brightness(0.4) saturate(0.8); position: absolute; top: -10%; left: 0; }
+.search-cta-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(26, 42, 58, 0.85) 0%, rgba(44, 62, 80, 0.7) 100%); }
+.search-cta-mask-top { position: absolute; top: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to bottom, var(--cream), transparent); z-index: 1; }
+.search-cta-mask-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(to top, var(--cream-dark), transparent); z-index: 1; }
+.search-cta-content { position: relative; z-index: 2; text-align: center; width: 100%; padding: clamp(4rem, 8vw, 6rem) 0; }
+.search-cta-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; font-style: italic; color: var(--white); margin-bottom: 0.75rem; }
+.search-cta-title strong { font-weight: 600; font-style: normal; }
+.search-cta-sub { font-size: 0.9rem; font-weight: 300; color: rgba(255, 255, 255, 0.7); margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+.search-cta-bar { display: flex; max-width: 500px; margin: 0 auto; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 100px; overflow: hidden; padding: 0.3rem; }
+.search-cta-bar input { flex: 1; padding: 0.8rem 1.5rem; font-size: 0.85rem; font-family: var(--font-body); background: transparent; border: none; color: var(--white); outline: none; }
+.search-cta-bar input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.search-cta-bar button { padding: 0.75rem 1.75rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--gold); color: var(--navy-deep); border-radius: 100px; border: none; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+.search-cta-bar button:hover { background: var(--gold-dark); }
+
+/* ===== NEWSLETTER ===== */
+.newsletter { background: var(--cream-dark); overflow: hidden; }
+.newsletter-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 450px; }
+.newsletter-image { position: relative; overflow: hidden; }
+.newsletter-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.newsletter-image::after { content: ''; position: absolute; top: 0; bottom: 0; right: -2px; left: 0; background: linear-gradient(90deg, transparent 35%, var(--cream-dark) 100%); z-index: 1; }
+.newsletter-content { display: flex; align-items: center; padding: clamp(3rem, 6vw, 5rem); }
+.newsletter-inner { max-width: 440px; }
+.newsletter-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 400; font-style: italic; line-height: 1.15; margin-bottom: 1rem; }
+.newsletter-title strong { font-weight: 600; font-style: normal; color: var(--navy); }
+.newsletter-body { font-size: 0.9rem; font-weight: 300; line-height: 1.8; color: var(--text-medium); margin-bottom: 2rem; }
+.newsletter-form { display: flex; gap: 0.5rem; }
+.newsletter-input { flex: 1; padding: 0.8rem 1.25rem; font-size: 0.82rem; font-family: var(--font-body); background: var(--white); border: 1px solid rgba(212, 167, 106, 0.2); border-radius: 100px; color: var(--text-dark); outline: none; transition: border-color 0.3s; }
+.newsletter-input::placeholder { color: var(--text-light); }
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-submit { padding: 0.8rem 1.5rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: var(--gold); color: var(--navy-deep); border-radius: 100px; border: none; cursor: pointer; transition: all 0.3s; white-space: nowrap; }
+.newsletter-submit:hover { background: var(--gold-dark); }
+.newsletter-note { font-size: 0.68rem; color: var(--text-light); margin-top: 0.75rem; }
+
+/* ===== FOOTER ===== */
+.footer { padding: clamp(4rem, 8vw, 6rem) 0 2rem; background: var(--navy-deep); color: var(--cream); }
+.footer-top { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: clamp(2rem, 4vw, 4rem); margin-bottom: 3rem; }
+.footer-brand-logo { margin-bottom: 1.25rem; }
+.footer-brand-logo img { height: 36px; width: auto; filter: brightness(1.2); }
+.footer-brand p { font-size: 0.78rem; font-weight: 300; color: rgba(253, 246, 236, 0.5); line-height: 1.7; max-width: 280px; }
+.footer-social { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+.footer-social a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(253, 246, 236, 0.1); border-radius: 50%; color: rgba(253, 246, 236, 0.5); font-size: 0.9rem; transition: all 0.3s; }
+.footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col h4 { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+.footer-col li { margin-bottom: 0.6rem; }
+.footer-col a { font-size: 0.78rem; font-weight: 300; color: rgba(253, 246, 236, 0.5); transition: color 0.3s; }
+.footer-col a:hover { color: var(--cream); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(253, 246, 236, 0.06); flex-wrap: wrap; gap: 1rem; }
+.footer-bottom p { font-size: 0.68rem; color: rgba(253, 246, 236, 0.35); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.68rem; color: rgba(253, 246, 236, 0.35); transition: color 0.3s; }
+.footer-bottom-links a:hover { color: var(--cream); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .neighborhoods-grid { grid-template-columns: 1fr 1fr; }
+  .articles-grid { grid-template-columns: 1fr 1fr; }
+  .articles-grid .article-card:nth-child(3) { display: none; }
+  .youtube-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: block; }
+  .neighborhoods-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .articles-grid .article-card:nth-child(3) { display: block; }
+  .newsletter-grid { grid-template-columns: 1fr; }
+  .newsletter-image { height: 280px; }
+  .newsletter-image::after { background: linear-gradient(to top, var(--cream-dark) 10%, transparent 60%); }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  .newsletter-form { flex-direction: column; }
+  .hero-search { flex-direction: column; border-radius: 20px; padding: 0.5rem; }
+  .hero-search button { border-radius: 16px; padding: 0.85rem; }
+  .search-cta-bar { flex-direction: column; border-radius: 20px; padding: 0.5rem; }
+  .search-cta-bar button { border-radius: 16px; padding: 0.8rem; }
+  .youtube-stats { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+<div class="container nav-inner">
+  <a href="#" class="nav-logo">
+    <img src="../hello-sd-logo.png" alt="Hello San Diego">
+  </a>
+  <div class="nav-links">
+    <a href="#" class="nav-link">Home</a>
+    <a href="#neighborhoods" class="nav-link">Explore SD</a>
+    <a href="#search-cta" class="nav-link">Search Homes</a>
+    <a href="#articles" class="nav-link">Things To Do</a>
+    <a href="#articles" class="nav-link">Articles</a>
+    <a href="#youtube" class="nav-link">About</a>
+    <a href="#newsletter" class="nav-cta">Get In Touch</a>
+  </div>
+  <div class="nav-hamburger" id="navHamburger"><span></span><span></span><span></span></div>
+</div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#">Home</a>
+  <a href="#neighborhoods">Explore SD</a>
+  <a href="#search-cta">Search Homes</a>
+  <a href="#articles">Things To Do</a>
+  <a href="#articles">Articles</a>
+  <a href="#youtube">About</a>
+  <a href="#newsletter">Get In Touch</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-bg">
+  <img src="https://images.unsplash.com/photo-1566932769119-7a1fb6d7ce23?w=1920&q=85&auto=format" alt="San Diego coastline at golden hour" id="heroBgImg">
+  <div class="hero-bg-bottom"></div>
+</div>
+<div class="hero-content">
+  <div class="hero-eyebrow">San Diego's Local Source</div>
+  <h1 class="hero-title">Your Guide to <strong>Life in San Diego</strong></h1>
+  <p class="hero-sub">Neighborhoods, homes, local eats, hidden beaches, and everything in between — curated by someone who actually lives here.</p>
+  <div class="hero-search">
+    <input type="text" placeholder="Search by neighborhood, zip, or address...">
+    <button type="button">Search</button>
+  </div>
+</div>
+</section>
+
+<!-- Featured Neighborhoods -->
+<section class="neighborhoods section" id="neighborhoods">
+<div class="container">
+  <div class="neighborhoods-header">
+    <div class="section-label reveal-up">Explore</div>
+    <h2 class="section-title reveal-up fd1">Find Your <strong>San Diego Neighborhood</strong></h2>
+  </div>
+  <div class="neighborhoods-grid">
+    <div class="neighborhood-card">
+      <div class="neighborhood-card-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80&auto=format" alt="La Jolla Cove aerial view" loading="lazy">
+      </div>
+      <span class="neighborhood-card-tag">Coastal</span>
+      <div class="neighborhood-card-info">
+        <div class="neighborhood-card-name">La Jolla</div>
+        <div class="neighborhood-card-stat">Median $2.4M+</div>
+        <div class="neighborhood-card-teaser">Coastal luxury meets California cool. World-class beaches, fine dining, and sunset views that never get old.</div>
+      </div>
+      <div class="neighborhood-card-arrow"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></div>
+    </div>
+    <div class="neighborhood-card">
+      <div class="neighborhood-card-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=700&q=80&auto=format" alt="North Park street scene with murals" loading="lazy">
+      </div>
+      <span class="neighborhood-card-tag">Urban</span>
+      <div class="neighborhood-card-info">
+        <div class="neighborhood-card-name">North Park</div>
+        <div class="neighborhood-card-stat">Median $875K</div>
+        <div class="neighborhood-card-teaser">Craft beer, street art, and the best tacos in the city. Walkable, vibrant, and unapologetically cool.</div>
+      </div>
+      <div class="neighborhood-card-arrow"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></div>
+    </div>
+    <div class="neighborhood-card">
+      <div class="neighborhood-card-img">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&q=80&auto=format" alt="Coronado Beach and Hotel del" loading="lazy">
+      </div>
+      <span class="neighborhood-card-tag">Island</span>
+      <div class="neighborhood-card-info">
+        <div class="neighborhood-card-name">Coronado</div>
+        <div class="neighborhood-card-stat">Median $2.1M+</div>
+        <div class="neighborhood-card-teaser">Island vibes minutes from downtown. Pristine beaches, tree-lined streets, and a community that feels like a small town.</div>
+      </div>
+      <div class="neighborhood-card-arrow"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></div>
+    </div>
+    <div class="neighborhood-card">
+      <div class="neighborhood-card-img">
+        <img src="https://images.unsplash.com/photo-1473186505569-9c61870c11f9?w=700&q=80&auto=format" alt="Encinitas Moonlight Beach" loading="lazy">
+      </div>
+      <span class="neighborhood-card-tag">North County</span>
+      <div class="neighborhood-card-info">
+        <div class="neighborhood-card-name">Encinitas</div>
+        <div class="neighborhood-card-stat">Median $1.8M</div>
+        <div class="neighborhood-card-teaser">Surf culture, farmers markets, and small-town charm 30 minutes north. This is where laid-back California lives.</div>
+      </div>
+      <div class="neighborhood-card-arrow"><iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon></div>
+    </div>
+  </div>
+  <div class="neighborhoods-cta reveal-up">
+    <a href="#">Explore All Neighborhoods <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+  </div>
+</div>
+</section>
+
+<!-- Latest Articles -->
+<section class="articles section" id="articles">
+<div class="container">
+  <div class="articles-header">
+    <div class="section-label reveal-up">From the Blog</div>
+    <h2 class="section-title reveal-up fd1">What's New in <strong>San Diego</strong></h2>
+  </div>
+  <div class="articles-grid">
+    <div class="article-card">
+      <div class="article-card-img">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80&auto=format" alt="San Diego homes" loading="lazy">
+        <span class="article-card-badge">Real Estate</span>
+      </div>
+      <div class="article-card-body">
+        <h3 class="article-card-title">San Diego Home Prices: What Buyers Need to Know in 2026</h3>
+        <p class="article-card-teaser">The market is shifting. Here's what rising inventory and stable rates mean for your buying power.</p>
+        <p class="article-card-meta">William &middot; Feb 12, 2026 &middot; 8 min read</p>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-card-img">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=700&q=80&auto=format" alt="Encinitas surf culture" loading="lazy">
+        <span class="article-card-badge">Neighborhoods</span>
+      </div>
+      <div class="article-card-body">
+        <h3 class="article-card-title">Living in Encinitas: The Complete Guide</h3>
+        <p class="article-card-teaser">Surf culture, farmers markets, and small-town charm. Here's what it's really like to live here.</p>
+        <p class="article-card-meta">William &middot; Feb 9, 2026 &middot; 10 min read</p>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="article-card-img">
+        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=700&q=80&auto=format" alt="San Diego family beach" loading="lazy">
+        <span class="article-card-badge">Things To Do</span>
+      </div>
+      <div class="article-card-body">
+        <h3 class="article-card-title">Best Beaches for Families in San Diego County</h3>
+        <p class="article-card-teaser">Calm waters, lifeguards, and clean facilities — the beaches where you'll actually want to spend the day with kids.</p>
+        <p class="article-card-meta">William &middot; Feb 7, 2026 &middot; 5 min read</p>
+      </div>
+    </div>
+  </div>
+  <div class="articles-cta reveal-up">
+    <a href="#">Read All Articles <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+  </div>
+</div>
+</section>
+
+<!-- YouTube Feature -->
+<section class="youtube section" id="youtube">
+<div class="container">
+  <div class="youtube-grid">
+    <div class="youtube-text">
+      <div class="section-label reveal-up">On YouTube</div>
+      <h2 class="section-title reveal-up fd1">Explore San Diego <strong>With Me</strong></h2>
+      <p class="youtube-body reveal-up fd2">Every week I take you inside a different San Diego neighborhood — the streets, the food, the people, the vibe. No scripts. No stock footage. Just real San Diego.</p>
+      <div class="youtube-stats reveal-up fd3">
+        <div class="youtube-stat">
+          <div class="youtube-stat-val" data-count="15">0</div>
+          <div class="youtube-stat-label">K+ Subscribers</div>
+        </div>
+        <div class="youtube-stat">
+          <div class="youtube-stat-val" data-count="200">0</div>
+          <div class="youtube-stat-label">Videos</div>
+        </div>
+      </div>
+      <a href="#" class="btn-navy reveal-up fd4">
+        <iconify-icon icon="solar:play-bold"></iconify-icon>
+        <span>Subscribe on YouTube</span>
+      </a>
+    </div>
+    <div class="youtube-visual reveal-left">
+      <div class="youtube-video-wrap">
+        <img src="https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?w=900&q=80&auto=format" alt="San Diego neighborhood tour video thumbnail" loading="lazy">
+        <div class="youtube-play">
+          <iconify-icon icon="solar:play-bold"></iconify-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Mid-Page Search CTA -->
+<section class="search-cta" id="search-cta">
+<div class="search-cta-bg">
+  <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=1920&q=80&auto=format" alt="San Diego skyline at dusk" loading="lazy" id="searchCtaBgImg">
+</div>
+<div class="search-cta-mask-top"></div>
+<div class="search-cta-mask-bottom"></div>
+<div class="container search-cta-content">
+  <div class="section-label reveal-up" style="color: var(--gold-light);">Find Your Home</div>
+  <h2 class="search-cta-title reveal-up fd1"><strong>Ready</strong> to Find Your Home?</h2>
+  <p class="search-cta-sub reveal-up fd2">Browse active MLS listings across every San Diego neighborhood. Updated daily.</p>
+  <div class="search-cta-bar reveal-up fd3">
+    <input type="text" placeholder="Neighborhood, city, or zip...">
+    <button type="button">Search Homes</button>
+  </div>
+</div>
+</section>
+
+<!-- Newsletter Signup -->
+<section class="newsletter" id="newsletter">
+<div class="newsletter-grid">
+  <div class="newsletter-image reveal-up">
+    <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=900&q=80&auto=format" alt="San Diego lifestyle scene" loading="lazy">
+  </div>
+  <div class="newsletter-content">
+    <div class="newsletter-inner">
+      <div class="section-label reveal-up">Weekly Newsletter</div>
+      <h2 class="newsletter-title reveal-up fd1">The Weekly <strong>SD Edit</strong></h2>
+      <p class="newsletter-body reveal-up fd2">Local tips, new listings, neighborhood deep-dives, and things to do — delivered to your inbox every Friday. No spam, just good stuff.</p>
+      <div class="newsletter-form reveal-up fd3">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" aria-label="Email address">
+        <button class="newsletter-submit" type="button">Subscribe</button>
+      </div>
+      <p class="newsletter-note reveal-up fd4"><iconify-icon icon="solar:lock-bold" style="color:var(--gold);font-size:0.8rem;vertical-align:middle;margin-right:0.25rem;"></iconify-icon> Join 2,000+ San Diegans who start their weekend with us.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <img src="../hello-sd-logo.png" alt="Hello San Diego">
+      </div>
+      <p>Your guide to life in San Diego.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="YouTube"><iconify-icon icon="mdi:youtube"></iconify-icon></a>
+        <a href="#" aria-label="Instagram"><iconify-icon icon="mdi:instagram"></iconify-icon></a>
+        <a href="#" aria-label="TikTok"><iconify-icon icon="ic:baseline-tiktok"></iconify-icon></a>
+        <a href="#" aria-label="LinkedIn"><iconify-icon icon="mdi:linkedin"></iconify-icon></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">La Jolla</a></li>
+        <li><a href="#">North Park</a></li>
+        <li><a href="#">Coronado</a></li>
+        <li><a href="#">Encinitas</a></li>
+        <li><a href="#">All Neighborhoods</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Search Homes</a></li>
+        <li><a href="#">Things To Do</a></li>
+        <li><a href="#">Articles</a></li>
+        <li><a href="#">About William</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">DRE License #01234567</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Hello San Diego. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+gsap.registerPlugin(ScrollTrigger);
+
+/* ===== LENIS SMOOTH SCROLL ===== */
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  orientation: 'vertical',
+  smoothWheel: true,
+});
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+gsap.ticker.lagSmoothing(0);
+
+function initPage() {
+
+/* ===== HERO ENTRANCE ===== */
+const hTl = gsap.timeline();
+hTl
+  .from('.hero-eyebrow', { y: 20, opacity: 0, duration: 0.7, ease: 'power3.out' })
+  .from('.hero-title', { y: 50, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.3')
+  .from('.hero-sub', { y: 30, opacity: 0, duration: 0.7 }, '-=0.4')
+  .from('.hero-search', { y: 25, opacity: 0, duration: 0.7 }, '-=0.2');
+
+/* ===== HERO PARALLAX ===== */
+gsap.to('#heroBgImg', { y: '20%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }});
+
+/* ===== NAV SCROLL (hide on scroll down, show on scroll up) ===== */
+let lastScrollY = 0;
+ScrollTrigger.create({
+  trigger: '.hero',
+  start: 'bottom-=200 top',
+  onEnter: () => document.getElementById('nav').classList.add('scrolled'),
+  onLeaveBack: () => document.getElementById('nav').classList.remove('scrolled')
+});
+lenis.on('scroll', ({ direction, scroll }) => {
+  const nav = document.getElementById('nav');
+  if (scroll > 300) {
+    if (direction === 1) nav.classList.add('nav-hidden');
+    else nav.classList.remove('nav-hidden');
+  } else {
+    nav.classList.remove('nav-hidden');
+  }
+  lastScrollY = scroll;
+});
+
+/* ===== FADE UP OBSERVER ===== */
+const fades = document.querySelectorAll('.reveal-up');
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); }});
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+fades.forEach(el => fadeObs.observe(el));
+
+/* ===== REVEAL OBSERVER (directional) ===== */
+const clips = document.querySelectorAll('.reveal-right,.reveal-left,.reveal-center');
+const clipObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); clipObs.unobserve(e.target); }});
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+clips.forEach(el => clipObs.observe(el));
+
+/* ===== SEARCH CTA PARALLAX ===== */
+gsap.to('#searchCtaBgImg', { y: '15%', ease: 'none', scrollTrigger: { trigger: '.search-cta', start: 'top bottom', end: 'bottom top', scrub: true }});
+
+/* ===== YOUTUBE STAT COUNTERS ===== */
+document.querySelectorAll('.youtube-stat-val').forEach(el => {
+  const target = parseInt(el.dataset.count);
+  ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => {
+    gsap.to({ v: 0 }, { v: target, duration: 2, ease: 'power2.out', onUpdate: function() { el.textContent = Math.round(this.targets()[0].v); }});
+  }});
+});
+
+/* ===== STAGGERED CARD ENTRANCES ===== */
+gsap.set('.neighborhood-card', { opacity: 0, y: 40 });
+ScrollTrigger.create({
+  trigger: '.neighborhoods-grid', start: 'top 80%', once: true,
+  onEnter: () => gsap.to('.neighborhood-card', { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' })
+});
+
+gsap.set('.article-card', { opacity: 0, y: 40 });
+ScrollTrigger.create({
+  trigger: '.articles-grid', start: 'top 80%', once: true,
+  onEnter: () => gsap.to('.article-card', { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' })
+});
+
+/* ===== FOOTER ===== */
+gsap.from('.footer-top > *', {
+  y: 25, opacity: 0, duration: 0.6, stagger: 0.08, immediateRender: false,
+  scrollTrigger: { trigger: '.footer-top', start: 'top 88%' }
+});
+
+} // end initPage
+initPage();
+
+/* ===== MOBILE NAV ===== */
+const hamburger = document.getElementById('navHamburger');
+const mobileNav = document.getElementById('mobileNav');
+let mobOpen = false;
+hamburger.addEventListener('click', () => {
+  mobOpen = !mobOpen;
+  mobileNav.classList.toggle('open', mobOpen);
+  if (mobOpen) lenis.stop(); else lenis.start();
+});
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobOpen = false;
+  mobileNav.classList.remove('open');
+  lenis.start();
+}));
+
+/* ===== SMOOTH SCROLL FOR ANCHOR LINKS (via Lenis) ===== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -80 }); }
+  });
+});
+
+})();
+</script>
+
+</body>
+</html>
